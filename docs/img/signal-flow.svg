@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="1000" height="340" role="img" aria-label="Block diagram: phone to ESP32 over Bluetooth, ESP32 to DAC over I2S, DAC audio to HU-650, ESP32 to HU-650 Melbus through level shifter, steering wheel to HU over CAN">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 340" width="1040" height="340" role="img" aria-label="Block diagram: phone to ESP32 over Bluetooth, ESP32 to DAC over I2S, DAC audio to HU-650, ESP32 to HU-650 Melbus through level shifter, steering wheel to HU over CAN">
 <style>
 text { font-family: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #161a1f; font-size: 14px; }
 .t-b { font-family: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 16px; }
