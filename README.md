@@ -6,6 +6,10 @@ The kit pretends to be a satellite radio and a CD changer. The radio's own wirin
 
 ![Signal flow: phone, ESP32, level shifter, DAC, head unit](docs/img/signal-flow.svg)
 
+![The prototype on perfboard: ESP32, level shifter, DAC and power converter](docs/img/prototype.jpg)
+
+*The prototype, hot glue included.*
+
 ## What it does
 
 - Plays music from the phone (A2DP) through the radio's CD-changer input.
