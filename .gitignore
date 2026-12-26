@@ -1,0 +1,6 @@
+target/
+.embuild/
+dist/
+backups/
+*.log
+.DS_Store

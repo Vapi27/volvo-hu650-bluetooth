@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 340" width="1000" height="340" role="img" aria-label="Block diagram: phone to ESP32 over Bluetooth, ESP32 to DAC over I2S, DAC audio to HU-650, ESP32 to HU-650 Melbus through level shifter, steering wheel to HU over CAN">
+<style>
+text { font-family: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #161a1f; font-size: 14px; }
+.t-b { font-family: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 16px; }
+.t-s { font-size: 12px; fill: #5a636e; }
+.t-m { font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+.t-acc { fill: #1f4f9c; font-weight: 600; }
+.blk { fill: #ffffff; stroke: #161a1f; stroke-width: 1.6; }
+.blk2 { fill: #f4f6f8; stroke: #d5dbe2; stroke-width: 1.2; }
+.dash { fill: none; stroke: #5a636e; stroke-width: 1.4; stroke-dasharray: 6 5; }
+.part { fill: #ffffff; stroke: #161a1f; stroke-width: 1.6; }
+.w { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.w12 { stroke: #c62828; } .w5 { stroke: #e0590b; } .w33 { stroke: #c99000; }
+.wgnd { stroke: #3c434c; } .wmb5 { stroke: #1565c0; } .wmb3 { stroke: #4a97e0; }
+.wi2s { stroke: #2b8a3e; } .waud { stroke: #8b3aae; } .wrun { stroke: #c2185b; }
+.gnd { fill: none; stroke: #3c434c; stroke-width: 2.2; stroke-linecap: round; }
+.dot { fill: #161a1f; }
+.ink { fill: #161a1f; stroke: #161a1f; stroke-width: 1.6; }
+.line { fill: none; stroke: #161a1f; stroke-width: 1.6; }
+.arr { fill: none; stroke: #5a636e; stroke-width: 2; }
+.arr.d { stroke-dasharray: 6 5; }
+.ahead { fill: #5a636e; }
+.shell { fill: #ffffff; stroke: #161a1f; stroke-width: 2.2; }
+.pin { stroke: #161a1f; stroke-width: 1.4; }
+.pin-n { font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; fill: #ffffff; }
+.pin-n.dk { fill: #161a1f; }
+.pad { fill: #ffffff; stroke: #161a1f; stroke-width: 1.4; }
+.bridge { fill: #a8b0b9; stroke: #161a1f; stroke-width: 1.2; }
+.pcb { fill: #eaf0fa; stroke: #161a1f; stroke-width: 1.6; }
+</style>
+<rect width="1000" height="340" fill="#ffffff"/>
+
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs>
+        <rect class="blk" x="20" y="115" width="120" height="70" rx="6"/>
+        <text class="t-b" x="80" y="145" text-anchor="middle">Phone</text>
+        <text class="t-s" x="80" y="166" text-anchor="middle">A2DP · AVRCP</text>
+
+        <rect class="blk" x="210" y="56" width="230" height="178" rx="6"/>
+        <text class="t-b" x="325" y="82" text-anchor="middle">ESP32 · Rust firmware</text>
+        <rect class="blk2" x="225" y="98" width="200" height="56" rx="4"/>
+        <text x="325" y="121" text-anchor="middle" font-weight="600">Core 0</text>
+        <text class="t-s" x="325" y="141" text-anchor="middle">Bluetooth stack · I2S out</text>
+        <rect class="blk2" x="225" y="164" width="200" height="56" rx="4"/>
+        <text x="325" y="187" text-anchor="middle" font-weight="600">Core 1</text>
+        <text class="t-s" x="325" y="207" text-anchor="middle">Melbus engine (SAT / CD-changer)</text>
+
+        <rect class="blk" x="520" y="60" width="160" height="60" rx="6"/>
+        <text class="t-b" x="600" y="86" text-anchor="middle">Level shifter</text>
+        <text class="t-s" x="600" y="105" text-anchor="middle">3.3 V ↔ 5 V</text>
+
+        <rect class="blk" x="520" y="170" width="160" height="60" rx="6"/>
+        <text class="t-b" x="600" y="196" text-anchor="middle">PCM5102A DAC</text>
+        <text class="t-s" x="600" y="215" text-anchor="middle">I2S → line out</text>
+
+        <rect class="blk" x="760" y="40" width="220" height="210" rx="6"/>
+        <text class="t-b" x="870" y="66" text-anchor="middle">HU-650</text>
+        <text class="t-s" x="870" y="86" text-anchor="middle">sees a SAT radio or CD changer</text>
+        <text x="870" y="128" text-anchor="middle">Display: title · artist</text>
+        <text class="t-s" x="870" y="146" text-anchor="middle">(SAT mode only)</text>
+        <text x="870" y="190" text-anchor="middle">Buttons → Melbus</text>
+        <text class="t-s" x="870" y="208" text-anchor="middle">→ AVRCP next / prev / play</text>
+
+        <rect class="blk" x="210" y="270" width="230" height="48" rx="6"/>
+        <text x="325" y="299" text-anchor="middle">12 V ignition → 5 V buck</text>
+        <rect class="blk" x="790" y="282" width="160" height="44" rx="6"/>
+        <text x="870" y="309" text-anchor="middle">Steering-wheel buttons</text>
+
+        <path class="arr d" d="M140,150 H206" marker-end="url(#ah)"/>
+        <text class="t-s" x="175" y="140" text-anchor="middle">Bluetooth</text>
+        <path class="arr" d="M440,90 H516" marker-end="url(#ah)" marker-start="url(#ah)"/>
+        <text class="t-s" x="480" y="82" text-anchor="middle">3.3 V</text>
+        <path class="arr" d="M680,90 H756" marker-end="url(#ah)" marker-start="url(#ah)"/>
+        <text class="t-s" x="720" y="82" text-anchor="middle">Melbus 5 V</text>
+        <text class="t-s" x="720" y="108" text-anchor="middle">pins 1 · 4 · 5</text>
+        <path class="arr" d="M440,200 H516" marker-end="url(#ah)"/>
+        <text class="t-s" x="480" y="192" text-anchor="middle">I2S</text>
+        <path class="arr" d="M680,200 H756" marker-end="url(#ah)"/>
+        <text class="t-s" x="720" y="192" text-anchor="middle">audio L/R</text>
+        <text class="t-s" x="720" y="218" text-anchor="middle">pins 6 · 7 · 2</text>
+        <path class="arr" d="M325,270 V238" marker-end="url(#ah)"/>
+        <text class="t-s" x="335" y="258">5 V</text>
+        <path class="arr" d="M870,282 V254" marker-end="url(#ah)"/>
+        <text class="t-s" x="880" y="272">CAN (already in the car)</text>
+      
+</svg>

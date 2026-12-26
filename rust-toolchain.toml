@@ -1,0 +1,3 @@
+# Without this cargo picks the stable toolchain, whose LLVM has no Xtensa backend.
+[toolchain]
+channel = "esp"

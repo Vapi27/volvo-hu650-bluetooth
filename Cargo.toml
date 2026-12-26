@@ -1,0 +1,43 @@
+[package]
+name = "hu650-bt"
+version = "0.4.0"
+edition = "2021"
+resolver = "2"
+rust-version = "1.82"
+license-file = "LICENSE.md"
+publish = false
+description = "Bluetooth A2DP kit for Volvo HU-650 head units on the Melbus port: SAT-radio text on the display, steering-wheel controls, phone volume bar, web page and updates over WiFi"
+
+[[bin]]
+name = "hu650-bt"
+harness = false
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+debug = false
+incremental = false
+
+[profile.release.package."*"]
+opt-level = "s"
+
+[profile.dev]
+opt-level = "s"
+debug = true
+
+[dependencies]
+log = "0.4"
+anyhow = "1"
+heapless = "0.8"
+# 0.53.0 fixes "panic when an A2DP sink disconnects from the ESP while streaming
+# audio" (CHANGELOG 2026-09-25): exactly what a phone does when the car stops.
+esp-idf-svc = { version = "=0.53.0", features = ["binstart"] }
+melbus-proto = { path = "melbus-proto" }
+
+[build-dependencies]
+embuild = { version = "0.33.5", features = ["espidf"] }
+flate2 = "1"
+
+[package.metadata.esp-idf-sys]
+esp_idf_version = "v5.5.5"

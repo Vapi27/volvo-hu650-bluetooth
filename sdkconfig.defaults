@@ -1,0 +1,66 @@
+# Do NOT write `CONFIG_X=n` for a member of a Kconfig `choice`: it is not valid and
+# the whole file can be ignored without a word. Only set the member you want.
+
+# Version stored in the image (esp_app_desc). Bump on EVERY delivered build and keep
+# it equal to Cargo.toml; tools/build.sh refuses a binary whose version differs.
+CONFIG_APP_PROJECT_VER_FROM_CONFIG=y
+CONFIG_APP_PROJECT_VER="0.4.0"
+
+# ESP32-WROOM-32D: 4 MB flash. Two app slots of 1984 KB (partitions.csv), written
+# by tools/build.sh, not by the IDF build.
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# Updates over WiFi: a new firmware boots "pending verify" and must confirm itself
+# (src/net.rs, 10 s after boot); if it resets before, the bootloader goes back to
+# the previous slot. Needs this bootloader: flash the USB image once.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+
+# The Melbus engine counts CPU cycles: the clock must be fixed (no DFS). 160 MHz:
+# plenty for SBC decoding and bus polling, less current and heat in the dash. Also,
+# a damaged test board reset exactly when 0.1.0 switched to 240 MHz.
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_160=y
+CONFIG_FREERTOS_HZ=1000
+
+# Core 1 belongs to the Melbus engine, which never yields. Its idle task never runs,
+# so the task watchdog must not watch it. Interrupts are masked for at most 250 ms
+# per message; the interrupt watchdog gets margin above that.
+CONFIG_ESP_TASK_WDT_CHECK_IDLE_TASK_CPU1=n
+CONFIG_ESP_INT_WDT_TIMEOUT_MS=800
+CONFIG_ESP_MAIN_TASK_AFFINITY_CPU0=y
+CONFIG_ESP_TIMER_TASK_AFFINITY_CPU0=y
+CONFIG_ESP_MAIN_TASK_STACK_SIZE=16384
+
+# Bluetooth Classic only (A2DP sink + AVRCP controller), everything on core 0.
+CONFIG_BT_ENABLED=y
+CONFIG_BT_BLUEDROID_ENABLED=y
+CONFIG_BT_CLASSIC_ENABLED=y
+CONFIG_BT_A2DP_ENABLE=y
+CONFIG_BT_BLE_ENABLED=n
+CONFIG_BTDM_CTRL_MODE_BR_EDR_ONLY=y
+CONFIG_BTDM_CTRL_PINNED_TO_CORE_0=y
+CONFIG_BT_BLUEDROID_PINNED_TO_CORE_0=y
+# Our A2DP/AVRCP callbacks run in the BTC task (string handling, channel sends).
+CONFIG_BT_BTC_TASK_STACK_SIZE=12288
+
+CONFIG_LOG_DEFAULT_LEVEL_INFO=y
+
+# WiFi, only while the access point is on. Small buffers and no aggregation: it
+# carries a web page and one upload. RAM is the limit: 0.2.1 had 25 KB
+# left with WiFi on, then 256 B at the first page load (2026-11-10).
+# The WiFi driver code stays in flash: IRAM is short with Bluetooth Classic.
+CONFIG_ESP_COEX_SW_COEXIST_ENABLE=y
+CONFIG_ESP_WIFI_STATIC_RX_BUFFER_NUM=2
+CONFIG_ESP_WIFI_DYNAMIC_RX_BUFFER_NUM=8
+CONFIG_ESP_WIFI_DYNAMIC_TX_BUFFER_NUM=8
+# Two segments in flight per connection, each way.
+CONFIG_LWIP_TCP_SND_BUF_DEFAULT=2880
+CONFIG_LWIP_TCP_WND_DEFAULT=2880
+CONFIG_ESP_WIFI_AMPDU_TX_ENABLED=n
+CONFIG_ESP_WIFI_AMPDU_RX_ENABLED=n
+CONFIG_ESP_WIFI_IRAM_OPT=n
+CONFIG_ESP_WIFI_RX_IRAM_OPT=n
+# Core 1 is the Melbus engine's: everything network runs on core 0.
+CONFIG_ESP_WIFI_TASK_PINNED_TO_CORE_0=y
+CONFIG_LWIP_TCPIP_TASK_AFFINITY_CPU0=y
+# Browsers send long headers.
+CONFIG_HTTPD_MAX_REQ_HDR_LEN=1024

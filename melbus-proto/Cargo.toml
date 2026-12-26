@@ -1,0 +1,12 @@
+[package]
+name = "melbus-proto"
+version = "0.1.0"
+edition = "2021"
+description = "Volvo Melbus device emulation (SAT radio + CD changer) for HU-xxx head units: pure protocol logic, no hardware access"
+license-file = "../LICENSE.md"
+publish = false
+
+[lib]
+path = "src/lib.rs"
+
+[dependencies]

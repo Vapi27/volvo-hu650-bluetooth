@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="PCM5102A module back side: jumper 1 to L, jumper 2 to L, jumper 3 to H, jumper 4 to L">
+<style>
+text { font-family: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #161a1f; font-size: 14px; }
+.t-b { font-family: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 16px; }
+.t-s { font-size: 12px; fill: #5a636e; }
+.t-m { font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+.t-acc { fill: #1f4f9c; font-weight: 600; }
+.blk { fill: #ffffff; stroke: #161a1f; stroke-width: 1.6; }
+.blk2 { fill: #f4f6f8; stroke: #d5dbe2; stroke-width: 1.2; }
+.dash { fill: none; stroke: #5a636e; stroke-width: 1.4; stroke-dasharray: 6 5; }
+.part { fill: #ffffff; stroke: #161a1f; stroke-width: 1.6; }
+.w { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.w12 { stroke: #c62828; } .w5 { stroke: #e0590b; } .w33 { stroke: #c99000; }
+.wgnd { stroke: #3c434c; } .wmb5 { stroke: #1565c0; } .wmb3 { stroke: #4a97e0; }
+.wi2s { stroke: #2b8a3e; } .waud { stroke: #8b3aae; } .wrun { stroke: #c2185b; }
+.gnd { fill: none; stroke: #3c434c; stroke-width: 2.2; stroke-linecap: round; }
+.dot { fill: #161a1f; }
+.ink { fill: #161a1f; stroke: #161a1f; stroke-width: 1.6; }
+.line { fill: none; stroke: #161a1f; stroke-width: 1.6; }
+.arr { fill: none; stroke: #5a636e; stroke-width: 2; }
+.arr.d { stroke-dasharray: 6 5; }
+.ahead { fill: #5a636e; }
+.shell { fill: #ffffff; stroke: #161a1f; stroke-width: 2.2; }
+.pin { stroke: #161a1f; stroke-width: 1.4; }
+.pin-n { font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; fill: #ffffff; }
+.pin-n.dk { fill: #161a1f; }
+.pad { fill: #ffffff; stroke: #161a1f; stroke-width: 1.4; }
+.bridge { fill: #a8b0b9; stroke: #161a1f; stroke-width: 1.2; }
+.pcb { fill: #eaf0fa; stroke: #161a1f; stroke-width: 1.6; }
+</style>
+<rect width="560" height="230" fill="#ffffff"/>
+
+        <rect class="pcb" x="10" y="10" width="540" height="210" rx="8"/>
+        <text class="t-b" x="280" y="36" text-anchor="middle">Back of the PCM5102A module</text>
+        <!-- J1 -> L -->
+        <rect class="pad" x="76" y="54" width="28" height="20" rx="2"/><rect class="pad" x="76" y="90" width="28" height="20" rx="2"/><rect class="pad" x="76" y="126" width="28" height="20" rx="2"/>
+        <rect class="bridge" x="80" y="98" width="20" height="40" rx="3"/>
+        <text class="t-m" x="114" y="69">H</text><text class="t-m" x="114" y="141">L</text>
+        <text class="t-m" x="90" y="174" text-anchor="middle" font-weight="600">H1L</text>
+        <text class="t-s" x="90" y="194" text-anchor="middle">FLT → L</text>
+        <!-- J2 -> L -->
+        <rect class="pad" x="196" y="54" width="28" height="20" rx="2"/><rect class="pad" x="196" y="90" width="28" height="20" rx="2"/><rect class="pad" x="196" y="126" width="28" height="20" rx="2"/>
+        <rect class="bridge" x="200" y="98" width="20" height="40" rx="3"/>
+        <text class="t-m" x="234" y="69">H</text><text class="t-m" x="234" y="141">L</text>
+        <text class="t-m" x="210" y="174" text-anchor="middle" font-weight="600">H2L</text>
+        <text class="t-s" x="210" y="194" text-anchor="middle">DEMP → L</text>
+        <!-- J3 -> H -->
+        <rect class="pad" x="316" y="54" width="28" height="20" rx="2"/><rect class="pad" x="316" y="90" width="28" height="20" rx="2"/><rect class="pad" x="316" y="126" width="28" height="20" rx="2"/>
+        <rect class="bridge" x="320" y="62" width="20" height="40" rx="3"/>
+        <text class="t-m" x="354" y="69">H</text><text class="t-m" x="354" y="141">L</text>
+        <text class="t-m" x="330" y="174" text-anchor="middle" font-weight="600">H3L</text>
+        <text class="t-acc" x="330" y="194" text-anchor="middle" font-size="12">XSMT → H</text>
+        <!-- J4 -> L -->
+        <rect class="pad" x="436" y="54" width="28" height="20" rx="2"/><rect class="pad" x="436" y="90" width="28" height="20" rx="2"/><rect class="pad" x="436" y="126" width="28" height="20" rx="2"/>
+        <rect class="bridge" x="440" y="98" width="20" height="40" rx="3"/>
+        <text class="t-m" x="474" y="69">H</text><text class="t-m" x="474" y="141">L</text>
+        <text class="t-m" x="450" y="174" text-anchor="middle" font-weight="600">H4L</text>
+        <text class="t-s" x="450" y="194" text-anchor="middle">FMT → L</text>
+      
+</svg>

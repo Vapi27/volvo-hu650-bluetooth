@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HU650-BT</title>
+<style>
+:root{--bg:#f2f4f7;--card:#fff;--ink:#14181d;--mute:#5d6672;--line:#d9dee4;--acc:#1f4f9c;--ok:#1e7a3c;--bad:#b3261e;--warn:#9a6700;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1216;--card:#181d23;--ink:#e8ecf1;--mute:#98a2ae;--line:#2a313a;--acc:#86adff;--ok:#5cc27e;--bad:#ff7b72;--warn:#e3b341}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:640px;margin:0 auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+header h1{margin:0;font-size:22px}
+header p{margin:2px 0 0;color:var(--mute);font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+h2{margin:0;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>label{min-width:96px;color:var(--mute);font-size:14px}
+.grow{flex:1;min-width:0}
+input[type=text],input[type=password],select{font:inherit;padding:7px 9px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);min-width:0}
+input[type=range]{width:100%;accent-color:var(--acc)}
+button{font:inherit;padding:7px 12px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);border-color:var(--acc);color:#fff}
+button.danger{color:var(--bad)}
+button:disabled{opacity:.5;cursor:default}
+.big{font-size:18px;font-weight:600;overflow-wrap:anywhere}
+.mute{color:var(--mute);font-size:14px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mute);margin-right:6px}
+.dot.on{background:var(--ok)}
+.bar{height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar>div{height:100%;width:0;background:var(--acc);transition:width .2s}
+.num{font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+details summary{cursor:pointer;color:var(--mute);font-size:14px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:8px 0 0;font-size:14px}
+dt{color:var(--mute)}dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#toast{min-height:1.4em;font-size:14px}
+.log{font:12px/1.35 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow:auto;max-height:60vh;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px;margin:0}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <h1 id="title">Volvo BT</h1>
+  <p id="ver">HU650-BT</p>
+</header>
+
+<section>
+  <h2>Téléphone</h2>
+  <div><span class="dot" id="btdot"></span><span id="btstate">…</span></div>
+  <div class="big" id="track"></div>
+  <div class="row"><label for="vol">Volume</label><input class="grow" type="range" id="vol" min="0" max="100"><span class="num" id="volv"></span></div>
+</section>
+
+<section>
+  <h2>Autoradio</h2>
+  <div><span class="dot" id="hudot"></span><span id="hustate">…</span></div>
+  <div class="row"><label for="emu">Se présente comme</label>
+    <select id="emu"><option value="both">SAT + changeur CD</option><option value="sat">SAT seulement</option><option value="cdc">Changeur CD seulement</option></select></div>
+  <div class="row"><label for="txt">Texte affiché</label><input class="grow" type="text" id="txt" maxlength="36" placeholder="vide : titre - artiste"><button id="txtgo">Afficher</button></div>
+  <div class="row"><label for="scroll">Défilement du titre</label>
+    <select id="scroll"><option value="0">Arrêté</option><option value="700">Lent</option><option value="400">Normal</option><option value="250">Rapide</option></select></div>
+  <div class="row"><button id="reinit">Relancer l'init</button><button id="scrtest">Test de l'écran</button><span class="mute" id="scrtestv"></span></div>
+  <details><summary>Bus Melbus</summary><dl id="bus"></dl></details>
+</section>
+
+<section>
+  <h2>Journal du bus</h2>
+  <div class="mute">Les premiers échanges depuis le démarrage du kit (l'init de l'autoradio), puis les derniers. Pour un diagnostic : « Afficher », « Copier », et joins-le à ta question.</div>
+  <div class="row"><button id="logget">Afficher</button><button id="logcopy">Copier</button><button id="logclear">Effacer</button></div>
+  <pre id="log" class="log" hidden></pre>
+</section>
+
+<section>
+  <h2>Réglages</h2>
+  <div class="row"><label for="gain">Gain</label><input class="grow" type="range" id="gain" min="-40" max="0"><span class="num" id="gainv"></span></div>
+  <div class="row"><label for="name">Nom Bluetooth</label><input class="grow" type="text" id="name" maxlength="31"><button id="namego">Enregistrer</button></div>
+  <div class="row"><label for="tone">Son test 1 kHz</label><input type="checkbox" id="tone"></div>
+  <div class="row"><label for="sniff">Écoute seule</label><input type="checkbox" id="sniff"><span class="mute">le kit ne répond plus sur le bus</span></div>
+  <details><summary>Audio et mémoire</summary><dl id="audio"></dl></details>
+</section>
+
+<section>
+  <h2>Mise à jour</h2>
+  <div class="mute">Fichier <b>hu650-bt_v…_ota.bin</b> (pas l'image USB). Après le redémarrage, reste sur cette page jusqu'à « confirmée » (environ 30 s) : une version qui n'a pas pu afficher cette page est abandonnée, et le kit revient tout seul à l'ancienne.</div>
+  <div class="row"><input class="grow" type="file" id="file" accept=".bin"><button class="main" id="upd">Installer</button></div>
+  <div class="bar"><div id="updbar"></div></div>
+  <div id="updmsg" class="mute"></div>
+</section>
+
+<section>
+  <h2>WiFi et kit</h2>
+  <div class="mute" id="wifi"></div>
+  <div class="mute">Tant que le WiFi est allumé, la musique Bluetooth est en pause : la mémoire de l'ESP32 ne suffit pas pour les deux. Le téléphone se reconnecte quand le WiFi se coupe.</div>
+  <div class="row"><label for="pass">Mot de passe</label><input class="grow" type="password" id="pass" minlength="8" maxlength="63" placeholder="8 caractères min."><button id="passgo">Changer</button></div>
+  <h2>Diagnostic à distance</h2>
+  <div class="mute">Quand son WiFi est allumé, le kit rejoint aussi ce réseau (ta box, ou le partage de connexion du téléphone). Un ordinateur sur le même réseau peut alors l'interroger et le mettre à jour, sans câble USB. Adresse du kit sur ce réseau : <b id="staip">—</b></div>
+  <div class="row"><label for="stassid">Réseau</label><input class="grow" type="text" id="stassid" maxlength="32" placeholder="nom du WiFi"></div>
+  <div class="row"><label for="stakey">Mot de passe</label><input class="grow" type="password" id="stakey" maxlength="63" placeholder="vide si réseau ouvert"><button id="stago">Enregistrer</button><button class="danger" id="staforget">Oublier</button></div>
+  <div class="row"><label for="wauto">WiFi à chaque démarrage</label><input type="checkbox" id="wauto"><span class="mute">pour le diagnostic ; la musique Bluetooth reste en pause</span></div>
+  <div class="row">
+    <button class="danger" id="wifioff">Couper le WiFi</button>
+    <button class="danger" id="unpair">Oublier les téléphones</button>
+    <button class="danger" id="reboot">Redémarrer</button>
+  </div>
+</section>
+
+<div id="toast" class="mute"></div>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+// uploading: no status poll while the kit receives an update. It cannot answer
+// until the upload ends, and the queued requests used up its memory: phone uploads
+// broke every time ("Envoi coupé", 2026-11-11) while curl alone worked.
+let st = null, busy = {}, waiting = null, uploading = false;
+
+function toast(t, cls) { const e = $("toast"); e.textContent = t; e.className = cls || "mute"; }
+
+async function send(cmd) {
+  try {
+    const r = await fetch("/api/cmd", { method: "POST", body: cmd });
+    const t = await r.text();
+    if (!r.ok) { toast(t, "bad"); return false; }
+    toast("✓ " + cmd, "ok"); setTimeout(poll, 300); return true;
+  } catch (e) { toast("Le kit ne répond pas", "bad"); return false; }
+}
+
+function dl(el, rows) { el.innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join(""); }
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+// A field the user has typed in is never refreshed from the kit until it is sent:
+// otherwise the 2 s poll erased the network name while the password was typed.
+function setIfIdle(id, v) { const e = $(id); if (document.activeElement !== e && !busy[id] && !e.dataset.edited) e.value = v; }
+function clean(...ids) { ids.forEach(id => delete $(id).dataset.edited); }
+document.querySelectorAll("input[type=text],input[type=password]").forEach(e => e.addEventListener("input", () => { e.dataset.edited = "1"; }));
+
+let testLeft = 0;
+function render(s) {
+  st = s;
+  $("title").textContent = s.bt.name;
+  document.title = s.bt.name + " · HU650-BT";
+  let ver = "HU650-BT " + s.v + " · " + s.slot;
+  if (!s.verified) ver += " · en vérification";
+  if (s.rejected) ver += " · mise à jour " + s.rejected + " refusée";
+  $("ver").textContent = ver;
+
+  $("btdot").className = "dot" + (s.bt.conn ? " on" : "");
+  $("btstate").textContent = s.bt.paused ? "Musique en pause tant que le WiFi est allumé" : s.bt.conn ? (s.bt.phone || "Téléphone connecté") + (s.bt.play ? " · lecture" : " · pause") : "En attente d'un téléphone";
+  $("track").textContent = s.bt.title ? s.bt.title + (s.bt.artist ? " — " + s.bt.artist : "") : "";
+  setIfIdle("vol", s.bt.vol); $("volv").textContent = s.bt.vol + " %";
+
+  $("hudot").className = "dot" + (s.hu.on ? " on" : "");
+  $("hustate").textContent = s.hu.on ? "Allumé · source " + s.hu.src + " · RUN " + s.hu.run.toFixed(1) + " V" + (s.hu.init ? "" : " · init pas vue") : "Éteint";
+  setIfIdle("emu", s.hu.sat && s.hu.cdc ? "both" : s.hu.sat ? "sat" : "cdc");
+  setIfIdle("txt", s.text);
+  testLeft = s.test || 0;
+  $("scrtest").textContent = testLeft > 0 ? "Arrêter le test" : "Test de l'écran";
+  $("scrtestv").textContent = testLeft > 0 ? `encore ${Math.ceil(testLeft / 60)} min : change de source puis reviens sur SAT, et prends des photos` : "";
+  { const e = $("scroll"), v = String(s.scroll); if (![...e.options].some(o => o.value === v)) e.add(new Option(v + " ms", v)); setIfIdle("scroll", v); }
+  dl($("bus"), [["Messages", s.bus.msg], ["Pour nous", s.bus.ours], ["Réponses", s.bus.rep], ["Trames texte", s.bus.text], ["Timeouts", s.bus.tmo]]);
+
+  setIfIdle("gain", s.audio.gain); $("gainv").textContent = s.audio.gain + " dB";
+  setIfIdle("name", s.bt.name);
+  $("tone").checked = s.audio.tone; $("sniff").checked = s.hu.sniff;
+  dl($("audio"), [["Envoyé au DAC", s.audio.out + " échantillons" + (s.audio.err ? " · " + s.audio.err + " erreurs I2S" : "")], ["Flux", s.audio.rate + " Hz " + (s.audio.stereo ? "stéréo" : "mono")], ["Trous / débordements", s.audio.under + " / " + s.audio.over], ["Mémoire libre", Math.round(s.heap.free / 1024) + " Ko (min " + Math.round(s.heap.min / 1024) + " Ko)"], ["Allumé depuis", Math.floor(s.up / 60) + " min"]]);
+
+  $("wifi").textContent = "Réseau « " + s.wifi.ssid + " » · " + s.wifi.clients + " appareil(s) · " + (s.wifi.auto ? "reste allumé (WiFi à chaque démarrage)" : "se coupe dans " + Math.ceil(s.wifi.off_in / 60) + " min sans activité");
+  $("staip").textContent = s.wifi.net ? (s.wifi.ip ? s.wifi.ip + " sur « " + s.wifi.net + " »" : "connexion à « " + s.wifi.net + " »…") : "aucun réseau";
+  setIfIdle("stassid", s.wifi.net);
+  $("wauto").checked = s.wifi.auto;
+
+  if (s.ota.state === "running" && !waiting) {
+    $("updbar").style.width = (100 * s.ota.done / Math.max(1, s.ota.total)) + "%";
+  }
+  if (waiting) checkUpdate(s);
+}
+
+async function poll() {
+  if (uploading) return;
+  try {
+    const r = await fetch("/api/status", { cache: "no-store" });
+    render(await r.json());
+  } catch (e) {
+    if (waiting) {
+      $("updmsg").textContent = "Redémarrage… (reconnecte-toi au WiFi « " + (st ? st.wifi.ssid : "") + " » s'il le faut)";
+      if (Date.now() - waiting.okAt > 180000) { $("updmsg").textContent = "Pas de nouvelles après 3 min : regarde l'écran de l'autoradio ou la console USB."; $("updmsg").className = "bad"; waiting = null; $("upd").disabled = false; }
+    }
+    else toast("Le kit ne répond pas", "bad");
+  }
+}
+
+// Judged on the slot and the uptime, not on the version string: a rebuild may
+// carry the same version, and the old firmware answers for a second or two
+// before it restarts.
+function checkUpdate(s) {
+  const m = $("updmsg"), w = waiting;
+  const done = cls => { m.className = cls; waiting = null; $("upd").disabled = false; };
+  const expectedUp = w.upAtOk + (Date.now() - w.okAt) / 1000;
+  const rebooted = s.slot !== w.fromSlot || s.up + 5 < expectedUp;
+  if (!rebooted) {
+    if (Date.now() - w.okAt > 60000) { m.textContent = "Le kit n'a pas redémarré : regarde la console USB."; done("bad"); }
+    return;
+  }
+  if (s.slot !== w.fromSlot) {
+    if (s.verified) { m.textContent = "✓ Version " + s.v + " installée et confirmée."; done("ok"); }
+    else { m.textContent = "Version " + s.v + " démarrée. Reste sur cette page : elle se confirme dans 30 s…"; m.className = "warn"; }
+  } else {
+    m.textContent = "✗ La nouvelle version n'a pas démarré correctement : le kit est revenu à " + s.v + ". Rien n'est cassé."; done("bad");
+  }
+}
+
+function slider(id, fmt, cmd) {
+  const e = $(id);
+  e.oninput = () => { busy[id] = true; $(id + "v").textContent = fmt(e.value); };
+  e.onchange = async () => { await send(cmd(e.value)); busy[id] = false; };
+}
+slider("vol", v => v + " %", v => "vol " + v);
+slider("gain", v => v + " dB", v => "gain " + v);
+$("emu").onchange = e => send("emulate " + e.target.value);
+$("scrtest").onclick = () => send(testLeft > 0 ? "screen off" : "screen test");
+$("scroll").onchange = e => send("scroll " + (e.target.value === "0" ? "off" : e.target.value));
+$("txtgo").onclick = () => send(("text " + $("txt").value).trim()).then(ok => ok && clean("txt"));
+$("reinit").onclick = () => send("reinit");
+$("logget").onclick = async () => {
+  try {
+    const r = await fetch("/api/log", { cache: "no-store" });
+    const e = $("log"); e.textContent = await r.text(); e.hidden = false;
+  } catch (err) { toast("Le kit ne répond pas", "bad"); }
+};
+$("logclear").onclick = () => send("journal clear").then(ok => { if (ok) { $("log").textContent = ""; $("log").hidden = true; toast("Journal effacé : fais l'action sur l'autoradio, puis Afficher", "ok"); } });
+// navigator.clipboard needs https: select the text and use the old copy command.
+$("logcopy").onclick = () => {
+  const e = $("log");
+  if (e.hidden || !e.textContent) return toast("Affiche d'abord le journal", "bad");
+  const r = document.createRange(); r.selectNodeContents(e);
+  const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+  let ok = false; try { ok = document.execCommand("copy"); } catch (err) {}
+  toast(ok ? "Journal copié" : "Texte sélectionné : copie-le à la main", ok ? "ok" : "mute");
+};
+$("namego").onclick = () => send("name " + $("name").value.trim()).then(ok => { if (ok) { clean("name"); toast("Nom enregistré : il change au prochain redémarrage", "ok"); } });
+$("tone").onchange = e => send("tone " + (e.target.checked ? "on" : "off"));
+$("sniff").onchange = e => send("sniff " + (e.target.checked ? "on" : "off"));
+$("passgo").onclick = () => { const p = $("pass").value; if (p.length < 8) return toast("8 caractères minimum", "bad"); send("wifi pass " + p).then(ok => { if (ok) { $("pass").value = ""; clean("pass"); toast("Mot de passe changé : il sert au prochain démarrage du WiFi", "ok"); } }); };
+$("stago").onclick = async () => {
+  const n = $("stassid").value.trim(), k = $("stakey").value;
+  if (!n) return toast("Indique le nom du réseau", "bad");
+  if (k && (k.length < 8 || k.length > 63)) return toast("Mot de passe : 8 à 63 caractères", "bad");
+  if (await send("wifi net " + n) && await send(("wifi key " + k).trim())) {
+    $("stakey").value = ""; clean("stassid", "stakey");
+    toast("Enregistré : le WiFi du kit redémarre (quelques secondes) et rejoint « " + n + " »", "ok");
+  }
+};
+$("staforget").onclick = () => confirm("Oublier ce réseau ?") && send("wifi forget");
+$("wauto").onchange = e => send("wifi auto " + (e.target.checked ? "on" : "off"));
+$("wifioff").onclick = () => confirm("Couper le WiFi ? Le téléphone se reconnecte, et cette page ne marchera plus jusqu'au prochain allumage du WiFi (bouton BOOT 3 s, ou 3 fois preset 1).") && send("wifi off");
+$("unpair").onclick = () => confirm("Oublier tous les téléphones appairés ?") && send("unpair");
+$("reboot").onclick = () => confirm("Redémarrer le kit ? Le WiFi sera coupé ensuite.") && send("reboot");
+
+$("upd").onclick = () => {
+  const f = $("file").files[0], m = $("updmsg");
+  if (!f) return toast("Choisis d'abord le fichier", "bad");
+  if (!/_ota\.bin$/i.test(f.name) && !confirm("« " + f.name + " » ne finit pas par _ota.bin. L'envoyer quand même ?")) return;
+  $("upd").disabled = true; m.className = "mute"; m.textContent = "Envoi…"; uploading = true;
+  const from = st ? st.v : "", fromSlot = st ? st.slot : "";
+  const x = new XMLHttpRequest();
+  x.open("POST", "/update");
+  x.upload.onprogress = e => { if (e.lengthComputable) { $("updbar").style.width = (100 * e.loaded / e.total) + "%"; m.textContent = "Envoi " + Math.round(100 * e.loaded / e.total) + " %"; } };
+  x.onload = () => {
+    uploading = false;
+    if (x.status === 200) {
+      const to = x.responseText.replace(/^ok /, "");
+      waiting = { to, fromSlot, okAt: Date.now(), upAtOk: st ? st.up : 0 };
+      m.textContent = "Écrit (" + from + " → " + to + "). Redémarrage…";
+    } else { m.textContent = "Refusé : " + x.responseText; m.className = "bad"; $("upd").disabled = false; }
+  };
+  // A refused image normally comes back in onload (the kit reads and drops the rest
+  // of the file first). If the connection broke instead, the reason is in the status.
+  x.onerror = async () => {
+    uploading = false;
+    let why = "";
+    try { const s = await (await fetch("/api/status", { cache: "no-store" })).json(); if (s.ota.state === "failed") why = s.ota.error; } catch (e) {}
+    m.textContent = why ? "Refusé : " + why : "Envoi coupé. Rien n'a changé, réessaie.";
+    m.className = "bad"; $("upd").disabled = false;
+  };
+  x.send(f);
+};
+
+poll();
+setInterval(() => { if (!document.hidden) poll(); }, 2000);
+</script>
+</body>
+</html>

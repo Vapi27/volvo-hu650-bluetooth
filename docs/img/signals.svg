@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 700" width="1060" height="700" role="img" aria-label="Signal schematic: ESP32 D18, D19, D21 through the level shifter and 100 ohm resistors to DIN pins 1, 4, 5; DIN pin 3 through a 56k and 10k divider to D34; D26, D25, D22 to the DAC; DAC jack to DIN pins 6, 7, 2">
+<style>
+text { font-family: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif; fill: #161a1f; font-size: 14px; }
+.t-b { font-family: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 16px; }
+.t-s { font-size: 12px; fill: #5a636e; }
+.t-m { font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 12.5px; }
+.t-acc { fill: #1f4f9c; font-weight: 600; }
+.blk { fill: #ffffff; stroke: #161a1f; stroke-width: 1.6; }
+.blk2 { fill: #f4f6f8; stroke: #d5dbe2; stroke-width: 1.2; }
+.dash { fill: none; stroke: #5a636e; stroke-width: 1.4; stroke-dasharray: 6 5; }
+.part { fill: #ffffff; stroke: #161a1f; stroke-width: 1.6; }
+.w { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.w12 { stroke: #c62828; } .w5 { stroke: #e0590b; } .w33 { stroke: #c99000; }
+.wgnd { stroke: #3c434c; } .wmb5 { stroke: #1565c0; } .wmb3 { stroke: #4a97e0; }
+.wi2s { stroke: #2b8a3e; } .waud { stroke: #8b3aae; } .wrun { stroke: #c2185b; }
+.gnd { fill: none; stroke: #3c434c; stroke-width: 2.2; stroke-linecap: round; }
+.dot { fill: #161a1f; }
+.ink { fill: #161a1f; stroke: #161a1f; stroke-width: 1.6; }
+.line { fill: none; stroke: #161a1f; stroke-width: 1.6; }
+.arr { fill: none; stroke: #5a636e; stroke-width: 2; }
+.arr.d { stroke-dasharray: 6 5; }
+.ahead { fill: #5a636e; }
+.shell { fill: #ffffff; stroke: #161a1f; stroke-width: 2.2; }
+.pin { stroke: #161a1f; stroke-width: 1.4; }
+.pin-n { font-family: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 13px; font-weight: 600; fill: #ffffff; }
+.pin-n.dk { fill: #161a1f; }
+.pad { fill: #ffffff; stroke: #161a1f; stroke-width: 1.4; }
+.bridge { fill: #a8b0b9; stroke: #161a1f; stroke-width: 1.2; }
+.pcb { fill: #eaf0fa; stroke: #161a1f; stroke-width: 1.6; }
+</style>
+<rect width="1060" height="700" fill="#ffffff"/>
+
+        <!-- ESP32 -->
+        <rect class="blk" x="30" y="40" width="200" height="620" rx="6"/>
+        <text class="t-b" x="130" y="70" text-anchor="middle">ESP32 dev board</text>
+        <text class="t-m" x="222" y="134" text-anchor="end">D18 · CLK in</text>
+        <text class="t-m" x="222" y="184" text-anchor="end">D19 · DATA</text>
+        <text class="t-m" x="222" y="234" text-anchor="end">D21 · BUSY</text>
+        <text class="t-m" x="222" y="334" text-anchor="end">D34 · RUN</text>
+        <text class="t-m" x="222" y="484" text-anchor="end">D26 · BCK</text>
+        <text class="t-m" x="222" y="524" text-anchor="end">D25 · WS</text>
+        <text class="t-m" x="222" y="564" text-anchor="end">D22 · DOUT</text>
+        <text class="t-s" x="130" y="614" text-anchor="middle">power pins: figure 2</text>
+        <text class="t-s" x="130" y="634" text-anchor="middle">status LED: D2, on board</text>
+        <!-- Shifter -->
+        <text class="t-b" x="415" y="90" text-anchor="middle">Level shifter · BSS138</text>
+        <rect class="blk" x="330" y="100" width="170" height="190" rx="6"/>
+        <text class="t-m" x="338" y="134">LV1</text>
+        <text class="t-m" x="338" y="184">LV2</text>
+        <text class="t-m" x="338" y="234">LV3</text>
+        <text class="t-m" x="338" y="268">LV4</text>
+        <text class="t-m" x="492" y="134" text-anchor="end">HV1</text>
+        <text class="t-m" x="492" y="184" text-anchor="end">HV2</text>
+        <text class="t-m" x="492" y="234" text-anchor="end">HV3</text>
+        <text class="t-m" x="492" y="268" text-anchor="end">HV4</text>
+        <text class="t-s" x="415" y="160" text-anchor="middle">3.3 V │ 5 V</text>
+        <path class="line" d="M330,264 H314"/><text class="t-s" x="310" y="268" text-anchor="end">spare</text>
+        <path class="line" d="M500,264 H516"/><text class="t-s" x="520" y="268">spare</text>
+        <!-- ESP to LV -->
+        <path class="w wmb3" d="M230,130 H330"/>
+        <path class="w wmb3" d="M230,180 H330"/>
+        <path class="w wmb3" d="M230,230 H330"/>
+        <text class="t-s" x="280" y="122" text-anchor="middle">CLK</text>
+        <text class="t-s" x="280" y="172" text-anchor="middle">DATA</text>
+        <text class="t-s" x="280" y="222" text-anchor="middle">BUSY</text>
+        <!-- HV to R to J1 -->
+        <path class="w wmb5" d="M500,130 H570"/><rect class="part" x="570" y="122" width="60" height="16" rx="2"/><path class="w wmb5" d="M630,130 H830"/>
+        <path class="w wmb5" d="M500,180 H570"/><rect class="part" x="570" y="172" width="60" height="16" rx="2"/><path class="w wmb5" d="M630,180 H830"/>
+        <path class="w wmb5" d="M500,230 H570"/><rect class="part" x="570" y="222" width="60" height="16" rx="2"/><path class="w wmb5" d="M630,230 H830"/>
+        <text class="t-m" x="600" y="114" text-anchor="middle">R1 100 Ω</text>
+        <text class="t-m" x="600" y="164" text-anchor="middle">R2 100 Ω</text>
+        <text class="t-m" x="600" y="214" text-anchor="middle">R3 100 Ω</text>
+        <!-- J1 -->
+        <text class="t-b" x="930" y="90" text-anchor="middle">J1 · DIN-8 plug, 270°</text>
+        <rect class="blk" x="830" y="100" width="200" height="570" rx="6"/>
+        <text class="t-m" x="840" y="134">1 · CLOCK</text>
+        <text class="t-m" x="840" y="184">4 · DATA</text>
+        <text class="t-m" x="840" y="234">5 · BUSY</text>
+        <text class="t-m" x="840" y="334">3 · RUN +12 V</text>
+        <text class="t-m" x="840" y="474">6 · AUDIO L</text>
+        <text class="t-m" x="840" y="524">7 · AUDIO R</text>
+        <text class="t-m" x="840" y="574">2 · AUDIO GND</text>
+        <text class="t-m" x="840" y="614">8 · not used</text>
+        <text class="t-m" x="840" y="654">shell · GND</text>
+        <path class="line" d="M830,610 H814"/><text class="t-s" x="810" y="614" text-anchor="end">no wire</text>
+        <path class="gnd" d="M830,650 H800 V662 M788,662 H812 M792,668 H808 M796,674 H804"/>
+        <!-- RUN divider -->
+        <path class="w wrun" d="M830,330 H760"/>
+        <rect class="part" x="700" y="322" width="60" height="16" rx="2"/>
+        <text class="t-m" x="730" y="314" text-anchor="middle">R4 56 kΩ</text>
+        <path class="w wrun" d="M700,330 H230"/>
+        <circle class="dot" cx="640" cy="330" r="4"/>
+        <circle class="dot" cx="570" cy="330" r="4"/>
+        <path class="line" d="M640,330 V355"/>
+        <rect class="part" x="632" y="355" width="16" height="50" rx="2"/>
+        <path class="line" d="M640,405 V420"/>
+        <path class="gnd" d="M628,420 H652 M632,426 H648 M636,432 H644"/>
+        <text class="t-m" x="656" y="386">R5 10 kΩ</text>
+        <path class="line" d="M570,330 V366"/>
+        <path class="line" d="M554,366 H586 M554,376 H586" stroke-width="2.4"/>
+        <path class="line" d="M570,376 V410"/>
+        <path class="gnd" d="M558,410 H582 M562,416 H578 M566,422 H574"/>
+        <text class="t-m" x="548" y="376" text-anchor="end">C2 100 nF</text>
+        <!-- DAC -->
+        <rect class="blk" x="330" y="450" width="170" height="210" rx="6"/>
+        <text class="t-m" x="338" y="484">BCK</text>
+        <text class="t-m" x="338" y="524">LCK</text>
+        <text class="t-m" x="338" y="564">DIN</text>
+        <text class="t-m" x="338" y="604">SCK</text>
+        <text class="t-b" x="415" y="636" text-anchor="middle">PCM5102A</text>
+        <text class="t-s" x="415" y="652" text-anchor="middle">jumpers: figure 5</text>
+        <path class="w wi2s" d="M230,480 H330"/>
+        <path class="w wi2s" d="M230,520 H330"/>
+        <path class="w wi2s" d="M230,560 H330"/>
+        <path class="gnd" d="M330,600 H300 V612 M288,612 H312 M292,618 H308 M296,624 H304"/>
+        <!-- jack and audio -->
+        <rect class="part" x="500" y="520" width="22" height="44" rx="2"/>
+        <text class="t-s" x="511" y="510" text-anchor="middle">3.5 mm jack</text>
+        <rect class="dash" x="655" y="440" width="120" height="150" rx="6"/>
+        <path class="w waud" d="M522,532 H580 V470 H830"/>
+        <path class="w waud" d="M522,542 H600 V520 H830"/>
+        <path class="w wgnd" d="M522,552 H620 V570 H830"/>
+        <text class="t-s" x="822" y="463" text-anchor="end">tip</text>
+        <text class="t-s" x="822" y="513" text-anchor="end">ring</text>
+        <text class="t-s" x="822" y="563" text-anchor="end">sleeve</text>
+        <text class="t-s" x="715" y="610" text-anchor="middle">optional isolator</text>
+        <text class="t-s" x="715" y="626" text-anchor="middle">3.5 mm, plugs in line</text>
+      
+</svg>

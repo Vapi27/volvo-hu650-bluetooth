@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HU-650 Bluetooth Kit: wiring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: one reading column (workshop sheet); figures break out to full width and scroll sideways on phones. */
+:root {
+  --bg: #f4f6f8;
+  --surface: #ffffff;
+  --ink: #161a1f;
+  --muted: #5a636e;
+  --rule: #d5dbe2;
+  --accent: #1f4f9c;
+  --stop: #b3261e;
+  --stop-bg: #fdeceb;
+  --note-bg: #eaf0fa;
+  --w12: #c62828;
+  --w5: #e0590b;
+  --w33: #c99000;
+  --wgnd: #3c434c;
+  --wmb5: #1565c0;
+  --wmb3: #4a97e0;
+  --wi2s: #2b8a3e;
+  --waud: #8b3aae;
+  --wrun: #c2185b;
+  --solder: #a8b0b9;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101317; --surface: #171b21; --ink: #e6e9ed; --muted: #9aa4af; --rule: #2a313a;
+    --accent: #8fb3ff; --stop: #ff8a80; --stop-bg: #3a1d1b; --note-bg: #18243a;
+    --w12: #ff6b6b; --w5: #ff922b; --w33: #ffd43b; --wgnd: #aab3bd; --wmb5: #5aa2ff; --wmb3: #8cc6ff;
+    --wi2s: #51cf66; --waud: #cc6ae6; --wrun: #f06595; --solder: #6c757d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101317; --surface: #171b21; --ink: #e6e9ed; --muted: #9aa4af; --rule: #2a313a;
+  --accent: #8fb3ff; --stop: #ff8a80; --stop-bg: #3a1d1b; --note-bg: #18243a;
+  --w12: #ff6b6b; --w5: #ff922b; --w33: #ffd43b; --wgnd: #aab3bd; --wmb5: #5aa2ff; --wmb3: #8cc6ff;
+  --wi2s: #51cf66; --waud: #cc6ae6; --wrun: #f06595; --solder: #6c757d;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
+.wrap { max-width: 1100px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 64px; display: flex; flex-direction: column; gap: 40px; }
+header { display: flex; flex-direction: column; gap: 6px; border-bottom: 2px solid var(--ink); padding-bottom: 18px; }
+.eyebrow { font-family: var(--font-display); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(34px, 6vw, 52px); line-height: 1.02; margin: 0; text-wrap: balance; }
+.sub { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 15px; color: var(--muted); }
+.sub b { color: var(--ink); font-weight: 600; }
+.ver { font-family: var(--font-mono); font-size: 13px; background: var(--ink); color: var(--bg); padding: 2px 8px; border-radius: 3px; }
+section { display: flex; flex-direction: column; gap: 14px; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 28px; margin: 0; text-wrap: balance; display: flex; gap: 12px; align-items: baseline; }
+h2 .n { font-family: var(--font-mono); font-size: 15px; color: var(--accent); font-weight: 600; }
+h3 { font-family: var(--font-display); font-weight: 600; font-size: 20px; margin: 8px 0 0; }
+p, li { max-width: 72ch; }
+p { margin: 0; }
+ul, ol { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+a { color: var(--accent); }
+code, .mono { font-family: var(--font-mono); font-size: .88em; }
+.stop { background: var(--stop-bg); border: 2px solid var(--stop); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 8px; }
+.stop h2 { color: var(--stop); font-size: 24px; }
+.note { background: var(--note-bg); border-radius: 6px; padding: 12px 16px; font-size: 16px; }
+.fig { background: var(--surface); border: 1px solid var(--rule); border-radius: 6px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.fig svg { display: block; width: 100%; height: auto; }
+.fig.wide svg { min-width: 860px; }
+.fig.mid svg { min-width: 600px; }
+figcaption { font-size: 14px; color: var(--muted); padding: 0 4px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; }
+.tbl { overflow-x: auto; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: 15px; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+tr:last-child td { border-bottom: 0; }
+tr.grp td { font-family: var(--font-display); font-weight: 700; font-size: 15px; letter-spacing: .06em; text-transform: uppercase; background: var(--bg); color: var(--ink); }
+td.mono { white-space: nowrap; }
+.sw { display: inline-block; width: 26px; height: 6px; border-radius: 3px; vertical-align: middle; margin-right: 6px; }
+.chk { width: 20px; height: 20px; accent-color: var(--accent); }
+tr.done td { color: var(--muted); }
+tr.done td:not(:first-child) { text-decoration: line-through; text-decoration-color: var(--rule); }
+.pill { display: inline-block; font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; padding: 1px 8px; border-radius: 10px; border: 1px solid currentColor; }
+.must { color: var(--stop); }
+.opt { color: var(--muted); }
+input.meas { width: 7.5em; font: inherit; font-family: var(--font-mono); font-size: 14px; padding: 4px 6px; border: 1px solid var(--rule); border-radius: 4px; background: var(--bg); color: var(--ink); }
+input:focus-visible, .chk:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px 28px; }
+.cols > * { min-width: 0; }
+footer { border-top: 1px solid var(--rule); padding-top: 14px; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
+/* SVG styling */
+svg text { font-family: var(--font-body); fill: var(--ink); font-size: 14px; }
+svg .t-b { font-family: var(--font-display); font-weight: 700; font-size: 16px; }
+svg .t-s { font-size: 12px; fill: var(--muted); }
+svg .t-m { font-family: var(--font-mono); font-size: 12.5px; }
+svg .t-acc { fill: var(--accent); font-weight: 600; }
+svg .blk { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; }
+svg .blk2 { fill: var(--bg); stroke: var(--rule); stroke-width: 1.2; }
+svg .dash { fill: none; stroke: var(--muted); stroke-width: 1.4; stroke-dasharray: 6 5; }
+svg .part { fill: var(--surface); stroke: var(--ink); stroke-width: 1.6; }
+svg .w { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+svg .w12 { stroke: var(--w12); } svg .w5 { stroke: var(--w5); } svg .w33 { stroke: var(--w33); }
+svg .wgnd { stroke: var(--wgnd); } svg .wmb5 { stroke: var(--wmb5); } svg .wmb3 { stroke: var(--wmb3); }
+svg .wi2s { stroke: var(--wi2s); } svg .waud { stroke: var(--waud); } svg .wrun { stroke: var(--wrun); }
+svg .gnd { fill: none; stroke: var(--wgnd); stroke-width: 2.2; stroke-linecap: round; }
+svg .dot { fill: var(--ink); }
+svg .ink { fill: var(--ink); stroke: var(--ink); stroke-width: 1.6; }
+svg .line { fill: none; stroke: var(--ink); stroke-width: 1.6; }
+svg .arr { fill: none; stroke: var(--muted); stroke-width: 2; }
+svg .arr.d { stroke-dasharray: 6 5; }
+svg .ahead { fill: var(--muted); }
+svg .shell { fill: var(--surface); stroke: var(--ink); stroke-width: 2.2; }
+svg .pin { stroke: var(--ink); stroke-width: 1.4; }
+svg .pin-n { font-family: var(--font-mono); font-size: 13px; font-weight: 600; fill: var(--surface); }
+svg .pin-n.dk { fill: var(--ink); }
+svg .pad { fill: var(--surface); stroke: var(--ink); stroke-width: 1.4; }
+svg .bridge { fill: var(--solder); stroke: var(--ink); stroke-width: 1.2; }
+svg .pcb { fill: var(--note-bg); stroke: var(--ink); stroke-width: 1.6; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Volvo HU-650 · Melbus CD-changer port</div>
+  <h1>HU-650 Bluetooth Kit</h1>
+  <div class="sub">
+    <span class="ver">wiring v1.0 · December 2026</span>
+    <span><b>ESP32</b> (Rust firmware) · <b>PCM5102A</b> DAC · <b>BSS138</b> level shifter · <b>5 V</b> buck converter</span>
+    <span>Status: built and working on <b>one HU-650</b> (P2-generation V70). Other HU-xxx units: not tried</span>
+  </div>
+</header>
+
+<section class="stop" id="plug">
+  <h2>Before you start: the plug, and the 5 V</h2>
+  <p>The Melbus socket on the back of the HU-650 is a <b>full-size 8-pin DIN, 270° layout</b>: seven pins on a circle plus one in the centre. A mini-DIN is much smaller and will not go in.</p>
+  <p>Order an <b>8-pin DIN male plug, 270°</b>. Avoid the <b>262°</b> "horseshoe" or "offset" variant: Volvo uses the one where pins 6 and 7 sit on the same circle as the others, and the offset type "will not mate correctly" (Phathack wiki). The visualapproach parts list, written by an HU-650 owner, also calls for "Male DIN plug, 8 pin, 270 degrees". Another option is to cut a ready-made Volvo Melbus AUX cable and keep its plug.</p>
+  <p><b>Set the buck to 5.05 V on a meter before anything is connected to it.</b> 12 V on the 5 V rail killed one ESP32 board and one channel of the level shifter on the first build. A fixed-output 5 V converter, with no trimmer, avoids this.</p>
+</section>
+
+<section id="how">
+  <h2><span class="n">01</span>How the kit works</h2>
+  <figure>
+    <div class="fig mid">
+      <svg viewBox="0 0 1000 340" role="img" aria-label="Block diagram: phone to ESP32 over Bluetooth, ESP32 to DAC over I2S, DAC audio to HU-650, ESP32 to HU-650 Melbus through level shifter, steering wheel to HU over CAN">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="ahead"/></marker></defs>
+        <rect class="blk" x="20" y="115" width="120" height="70" rx="6"/>
+        <text class="t-b" x="80" y="145" text-anchor="middle">Phone</text>
+        <text class="t-s" x="80" y="166" text-anchor="middle">A2DP · AVRCP</text>
+
+        <rect class="blk" x="210" y="56" width="230" height="178" rx="6"/>
+        <text class="t-b" x="325" y="82" text-anchor="middle">ESP32 · Rust firmware</text>
+        <rect class="blk2" x="225" y="98" width="200" height="56" rx="4"/>
+        <text x="325" y="121" text-anchor="middle" font-weight="600">Core 0</text>
+        <text class="t-s" x="325" y="141" text-anchor="middle">Bluetooth stack · I2S out</text>
+        <rect class="blk2" x="225" y="164" width="200" height="56" rx="4"/>
+        <text x="325" y="187" text-anchor="middle" font-weight="600">Core 1</text>
+        <text class="t-s" x="325" y="207" text-anchor="middle">Melbus engine (SAT / CD-changer)</text>
+
+        <rect class="blk" x="520" y="60" width="160" height="60" rx="6"/>
+        <text class="t-b" x="600" y="86" text-anchor="middle">Level shifter</text>
+        <text class="t-s" x="600" y="105" text-anchor="middle">3.3 V ↔ 5 V</text>
+
+        <rect class="blk" x="520" y="170" width="160" height="60" rx="6"/>
+        <text class="t-b" x="600" y="196" text-anchor="middle">PCM5102A DAC</text>
+        <text class="t-s" x="600" y="215" text-anchor="middle">I2S → line out</text>
+
+        <rect class="blk" x="760" y="40" width="220" height="210" rx="6"/>
+        <text class="t-b" x="870" y="66" text-anchor="middle">HU-650</text>
+        <text class="t-s" x="870" y="86" text-anchor="middle">sees a SAT radio or CD changer</text>
+        <text x="870" y="128" text-anchor="middle">Display: title · artist</text>
+        <text class="t-s" x="870" y="146" text-anchor="middle">(SAT mode only)</text>
+        <text x="870" y="190" text-anchor="middle">Buttons → Melbus</text>
+        <text class="t-s" x="870" y="208" text-anchor="middle">→ AVRCP next / prev / play</text>
+
+        <rect class="blk" x="210" y="270" width="230" height="48" rx="6"/>
+        <text x="325" y="299" text-anchor="middle">12 V ignition → 5 V buck</text>
+        <rect class="blk" x="790" y="282" width="160" height="44" rx="6"/>
+        <text x="870" y="309" text-anchor="middle">Steering-wheel buttons</text>
+
+        <path class="arr d" d="M140,150 H206" marker-end="url(#ah)"/>
+        <text class="t-s" x="175" y="140" text-anchor="middle">Bluetooth</text>
+        <path class="arr" d="M440,90 H516" marker-end="url(#ah)" marker-start="url(#ah)"/>
+        <text class="t-s" x="480" y="82" text-anchor="middle">3.3 V</text>
+        <path class="arr" d="M680,90 H756" marker-end="url(#ah)" marker-start="url(#ah)"/>
+        <text class="t-s" x="720" y="82" text-anchor="middle">Melbus 5 V</text>
+        <text class="t-s" x="720" y="108" text-anchor="middle">pins 1 · 4 · 5</text>
+        <path class="arr" d="M440,200 H516" marker-end="url(#ah)"/>
+        <text class="t-s" x="480" y="192" text-anchor="middle">I2S</text>
+        <path class="arr" d="M680,200 H756" marker-end="url(#ah)"/>
+        <text class="t-s" x="720" y="192" text-anchor="middle">audio L/R</text>
+        <text class="t-s" x="720" y="218" text-anchor="middle">pins 6 · 7 · 2</text>
+        <path class="arr" d="M325,270 V238" marker-end="url(#ah)"/>
+        <text class="t-s" x="335" y="258">5 V</text>
+        <path class="arr" d="M870,282 V254" marker-end="url(#ah)"/>
+        <text class="t-s" x="880" y="272">CAN (already in the car)</text>
+      </svg>
+    </div>
+    <figcaption>Figure 1. Signal flow. The kit plugs into the CD-changer socket only; nothing in the car's own wiring changes except a 12 V feed.</figcaption>
+  </figure>
+  <div class="cols">
+    <ul>
+      <li><b>Audio.</b> Phone → ESP32 over Bluetooth A2DP → I2S → PCM5102A → the HU's CD-changer audio input on DIN pins 6, 7 and 2.</li>
+      <li><b>Bus.</b> The ESP32 speaks Melbus through the level shifter: three 5 V open-collector lines (CLOCK, DATA, BUSY), idle high, clocked by the HU at about 61 kHz (16.4 µs per bit, logic-analyser capture).</li>
+    </ul>
+    <ul>
+      <li><b>Text on the screen.</b> The HU-650 shows free text only when the device pretends to be a <b>SAT radio</b>. In CD-changer mode it shows disc and track numbers only. Two HU-650 owners report it working in the visualapproach issues (#12, #24, #10). The firmware emulates SAT and keeps CD-changer mode as a fallback.</li>
+      <li><b>Steering wheel.</b> The wheel buttons reach the HU over CAN, and the HU forwards them to the active Melbus source. In SAT mode on an HU-650, &gt;&gt; and &lt;&lt; arrive as preset 2 and 6 and skip Bluetooth tracks. Nothing to wire.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="power">
+  <h2><span class="n">02</span>Power wiring</h2>
+  <figure>
+    <div class="fig wide">
+      <svg viewBox="0 0 1030 560" role="img" aria-label="Power schematic: ignition 12 V through fuse F1 and diode D1 into the 5 V buck U1; 5 V to ESP32 VIN, shifter HV and DAC VIN; ESP32 3V3 to shifter LV; all grounds to the buck output star point">
+        <!-- 12 V input -->
+        <text class="t-b" x="20" y="74">IGN +12 V</text>
+        <text class="t-s" x="20" y="96">switched, key pos. II</text>
+        <circle class="dot" cx="112" cy="80" r="4"/>
+        <path class="w w12" d="M112,80 H150"/>
+        <rect class="part" x="150" y="71" width="50" height="18" rx="3"/>
+        <path class="line" d="M150,80 H200"/>
+        <text class="t-m" x="175" y="62" text-anchor="middle">F1 · 1 A</text>
+        <path class="w w12" d="M200,80 H238"/>
+        <polygon class="ink" points="238,68 238,92 262,80"/>
+        <path class="line" d="M262,68 V92"/>
+        <text class="t-m" x="250" y="116" text-anchor="middle">D1 · SS34</text>
+        <text class="t-s" x="250" y="132" text-anchor="middle">or 1N5819</text>
+        <path class="w w12" d="M262,80 H330"/>
+        <!-- chassis ground -->
+        <text class="t-b" x="20" y="214">Chassis GND</text>
+        <text class="t-s" x="20" y="236">near the HU</text>
+        <circle class="dot" cx="112" cy="220" r="4"/>
+        <path class="w wgnd" d="M112,220 H330"/>
+        <!-- buck -->
+        <rect class="blk" x="330" y="50" width="170" height="200" rx="6"/>
+        <text class="t-m" x="340" y="85">IN+</text>
+        <text class="t-m" x="340" y="225">IN−</text>
+        <text class="t-m" x="490" y="85" text-anchor="end">OUT+</text>
+        <text class="t-m" x="490" y="225" text-anchor="end">OUT−</text>
+        <text class="t-b" x="415" y="132" text-anchor="middle">U1 · 5 V buck</text>
+        <text x="415" y="152" text-anchor="middle">12 V → 5 V</text>
+        <text class="t-acc" x="415" y="178" text-anchor="middle">set 5.05 V</text>
+        <text class="t-s" x="415" y="195" text-anchor="middle">before connecting</text>
+        <!-- 5 V rail -->
+        <path class="w w5" d="M500,80 H720 V385 H780"/>
+        <path class="w w5" d="M720,95 H780"/>
+        <path class="w w5" d="M720,270 H780"/>
+        <circle class="dot" cx="720" cy="95" r="4"/>
+        <circle class="dot" cx="720" cy="270" r="4"/>
+        <circle class="dot" cx="560" cy="80" r="4.5"/>
+        <text class="t-s" x="560" y="66" text-anchor="middle">★ 5 V star point</text>
+        <!-- C1 -->
+        <circle class="dot" cx="600" cy="80" r="4"/>
+        <path class="line" d="M600,80 V126"/>
+        <path class="line" d="M584,126 H616" stroke-width="2.4"/>
+        <path class="line" d="M584,140 Q600,132 616,140" stroke-width="2.4"/>
+        <path class="line" d="M600,136 V220"/>
+        <text class="t-m" x="620" y="122">+</text>
+        <text class="t-m" x="622" y="166">C1 · 470 µF</text>
+        <text class="t-s" x="622" y="184">16 V</text>
+        <!-- GND star -->
+        <path class="w wgnd" d="M500,220 H600"/>
+        <circle class="dot" cx="560" cy="220" r="4.5"/>
+        <path class="gnd" d="M560,220 V246 M546,246 H574 M551,252 H569 M556,258 H564"/>
+        <text class="t-s" x="560" y="282" text-anchor="middle">★ GND star point = U1 OUT−</text>
+        <!-- ESP32 -->
+        <rect class="blk" x="780" y="40" width="180" height="130" rx="6"/>
+        <text class="t-b" x="870" y="64" text-anchor="middle">ESP32 dev board</text>
+        <text class="t-m" x="788" y="99">VIN / 5V</text>
+        <text class="t-m" x="788" y="144">3V3 out</text>
+        <text class="t-m" x="952" y="99" text-anchor="end">GND</text>
+        <path class="gnd" d="M960,95 H985 V108 M973,108 H997 M977,114 H993 M981,120 H989"/>
+        <!-- 3V3 to shifter LV -->
+        <path class="w w33" d="M780,140 H750 V235 H780"/>
+        <!-- Shifter -->
+        <rect class="blk" x="780" y="205" width="180" height="115" rx="6"/>
+        <text class="t-m" x="788" y="239">LV</text>
+        <text class="t-m" x="788" y="274">HV</text>
+        <text class="t-m" x="952" y="239" text-anchor="end">GND</text>
+        <text class="t-b" x="870" y="296" text-anchor="middle">Level shifter</text>
+        <text class="t-s" x="870" y="312" text-anchor="middle">BSS138 × 4</text>
+        <path class="gnd" d="M960,235 H985 V248 M973,248 H997 M977,254 H993 M981,260 H989"/>
+        <!-- DAC -->
+        <rect class="blk" x="780" y="350" width="180" height="100" rx="6"/>
+        <text class="t-m" x="788" y="389">VIN</text>
+        <text class="t-m" x="952" y="389" text-anchor="end">GND</text>
+        <text class="t-b" x="870" y="422" text-anchor="middle">PCM5102A</text>
+        <text class="t-s" x="870" y="438" text-anchor="middle">purple module</text>
+        <path class="gnd" d="M960,385 H985 V398 M973,398 H997 M977,404 H993 M981,410 H989"/>
+        <!-- J1 shell -->
+        <rect class="blk" x="780" y="480" width="180" height="56" rx="6"/>
+        <text class="t-b" x="788" y="503">J1 · DIN shell</text>
+        <text class="t-s" x="788" y="524">via the cable shield</text>
+        <text class="t-m" x="952" y="512" text-anchor="end">GND</text>
+        <path class="gnd" d="M960,508 H985 V521 M973,521 H997 M977,527 H993 M981,533 H989"/>
+        <!-- notes -->
+        <text class="t-s" x="20" y="500">Each ground symbol is its own wire back to the ★ GND star point (U1 OUT−).</text>
+        <text class="t-s" x="20" y="520">5 V: three separate wires from U1 OUT+, drawn here as one bus.</text>
+        <text class="t-s" x="20" y="540">Do not feed the DAC through the ESP32 board's pins.</text>
+      </svg>
+    </div>
+    <figcaption>Figure 2. Power. Wire colours on screen match the suggested wire colours in the wire list.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Feed the kit from an ignition-switched +12 V, not from DIN pin 3.</b> Pin 3 (RUN) on the HU-650 is weak: the visualapproach author, on an HU-650, got "weird chopping in the sound" and wrote that it "didn't provide enough current all the time", then moved to the cigarette-lighter feed. In this kit pin 3 is only read, through a divider.</li>
+    <li>Take +12 V and ground close to the HU, for example with a fuse tap on an ignition-switched fuse. Check with a meter: 0 V with the key out, 12–14 V with the key in position II. A ground taken far from the HU makes alternator whine more likely.</li>
+    <li><b>Star wiring.</b> Three 5 V wires and three ground wires start at the buck output. The DAC gets its own pair, so the ESP32's Bluetooth current pulses don't flow through its ground.</li>
+    <li><b>The DAC takes 5 V on VIN.</b> The PCM5102A module has its own 3.3 V regulator: the mt32-pi project wires it straight to a Raspberry Pi 5 V pin. Fed with 3.3 V, that regulator has no headroom.</li>
+  </ul>
+</section>
+
+<section id="signals">
+  <h2><span class="n">03</span>Signal wiring</h2>
+  <figure>
+    <div class="fig wide">
+      <svg viewBox="0 0 1060 700" role="img" aria-label="Signal schematic: ESP32 D18, D19, D21 through the level shifter and 100 ohm resistors to DIN pins 1, 4, 5; DIN pin 3 through a 56k and 10k divider to D34; D26, D25, D22 to the DAC; DAC jack to DIN pins 6, 7, 2">
+        <!-- ESP32 -->
+        <rect class="blk" x="30" y="40" width="200" height="620" rx="6"/>
+        <text class="t-b" x="130" y="70" text-anchor="middle">ESP32 dev board</text>
+        <text class="t-m" x="222" y="134" text-anchor="end">D18 · CLK in</text>
+        <text class="t-m" x="222" y="184" text-anchor="end">D19 · DATA</text>
+        <text class="t-m" x="222" y="234" text-anchor="end">D21 · BUSY</text>
+        <text class="t-m" x="222" y="334" text-anchor="end">D34 · RUN</text>
+        <text class="t-m" x="222" y="484" text-anchor="end">D26 · BCK</text>
+        <text class="t-m" x="222" y="524" text-anchor="end">D25 · WS</text>
+        <text class="t-m" x="222" y="564" text-anchor="end">D22 · DOUT</text>
+        <text class="t-s" x="130" y="614" text-anchor="middle">power pins: figure 2</text>
+        <text class="t-s" x="130" y="634" text-anchor="middle">status LED: D2, on board</text>
+        <!-- Shifter -->
+        <text class="t-b" x="415" y="90" text-anchor="middle">Level shifter · BSS138</text>
+        <rect class="blk" x="330" y="100" width="170" height="190" rx="6"/>
+        <text class="t-m" x="338" y="134">LV1</text>
+        <text class="t-m" x="338" y="184">LV2</text>
+        <text class="t-m" x="338" y="234">LV3</text>
+        <text class="t-m" x="338" y="268">LV4</text>
+        <text class="t-m" x="492" y="134" text-anchor="end">HV1</text>
+        <text class="t-m" x="492" y="184" text-anchor="end">HV2</text>
+        <text class="t-m" x="492" y="234" text-anchor="end">HV3</text>
+        <text class="t-m" x="492" y="268" text-anchor="end">HV4</text>
+        <text class="t-s" x="415" y="160" text-anchor="middle">3.3 V │ 5 V</text>
+        <path class="line" d="M330,264 H314"/><text class="t-s" x="310" y="268" text-anchor="end">spare</text>
+        <path class="line" d="M500,264 H516"/><text class="t-s" x="520" y="268">spare</text>
+        <!-- ESP to LV -->
+        <path class="w wmb3" d="M230,130 H330"/>
+        <path class="w wmb3" d="M230,180 H330"/>
+        <path class="w wmb3" d="M230,230 H330"/>
+        <text class="t-s" x="280" y="122" text-anchor="middle">CLK</text>
+        <text class="t-s" x="280" y="172" text-anchor="middle">DATA</text>
+        <text class="t-s" x="280" y="222" text-anchor="middle">BUSY</text>
+        <!-- HV to R to J1 -->
+        <path class="w wmb5" d="M500,130 H570"/><rect class="part" x="570" y="122" width="60" height="16" rx="2"/><path class="w wmb5" d="M630,130 H830"/>
+        <path class="w wmb5" d="M500,180 H570"/><rect class="part" x="570" y="172" width="60" height="16" rx="2"/><path class="w wmb5" d="M630,180 H830"/>
+        <path class="w wmb5" d="M500,230 H570"/><rect class="part" x="570" y="222" width="60" height="16" rx="2"/><path class="w wmb5" d="M630,230 H830"/>
+        <text class="t-m" x="600" y="114" text-anchor="middle">R1 100 Ω</text>
+        <text class="t-m" x="600" y="164" text-anchor="middle">R2 100 Ω</text>
+        <text class="t-m" x="600" y="214" text-anchor="middle">R3 100 Ω</text>
+        <!-- J1 -->
+        <text class="t-b" x="930" y="90" text-anchor="middle">J1 · DIN-8 plug, 270°</text>
+        <rect class="blk" x="830" y="100" width="200" height="570" rx="6"/>
+        <text class="t-m" x="840" y="134">1 · CLOCK</text>
+        <text class="t-m" x="840" y="184">4 · DATA</text>
+        <text class="t-m" x="840" y="234">5 · BUSY</text>
+        <text class="t-m" x="840" y="334">3 · RUN +12 V</text>
+        <text class="t-m" x="840" y="474">6 · AUDIO L</text>
+        <text class="t-m" x="840" y="524">7 · AUDIO R</text>
+        <text class="t-m" x="840" y="574">2 · AUDIO GND</text>
+        <text class="t-m" x="840" y="614">8 · not used</text>
+        <text class="t-m" x="840" y="654">shell · GND</text>
+        <path class="line" d="M830,610 H814"/><text class="t-s" x="810" y="614" text-anchor="end">no wire</text>
+        <path class="gnd" d="M830,650 H800 V662 M788,662 H812 M792,668 H808 M796,674 H804"/>
+        <!-- RUN divider -->
+        <path class="w wrun" d="M830,330 H760"/>
+        <rect class="part" x="700" y="322" width="60" height="16" rx="2"/>
+        <text class="t-m" x="730" y="314" text-anchor="middle">R4 56 kΩ</text>
+        <path class="w wrun" d="M700,330 H230"/>
+        <circle class="dot" cx="640" cy="330" r="4"/>
+        <circle class="dot" cx="570" cy="330" r="4"/>
+        <path class="line" d="M640,330 V355"/>
+        <rect class="part" x="632" y="355" width="16" height="50" rx="2"/>
+        <path class="line" d="M640,405 V420"/>
+        <path class="gnd" d="M628,420 H652 M632,426 H648 M636,432 H644"/>
+        <text class="t-m" x="656" y="386">R5 10 kΩ</text>
+        <path class="line" d="M570,330 V366"/>
+        <path class="line" d="M554,366 H586 M554,376 H586" stroke-width="2.4"/>
+        <path class="line" d="M570,376 V410"/>
+        <path class="gnd" d="M558,410 H582 M562,416 H578 M566,422 H574"/>
+        <text class="t-m" x="548" y="376" text-anchor="end">C2 100 nF</text>
+        <!-- DAC -->
+        <rect class="blk" x="330" y="450" width="170" height="210" rx="6"/>
+        <text class="t-m" x="338" y="484">BCK</text>
+        <text class="t-m" x="338" y="524">LCK</text>
+        <text class="t-m" x="338" y="564">DIN</text>
+        <text class="t-m" x="338" y="604">SCK</text>
+        <text class="t-b" x="415" y="636" text-anchor="middle">PCM5102A</text>
+        <text class="t-s" x="415" y="652" text-anchor="middle">jumpers: figure 5</text>
+        <path class="w wi2s" d="M230,480 H330"/>
+        <path class="w wi2s" d="M230,520 H330"/>
+        <path class="w wi2s" d="M230,560 H330"/>
+        <path class="gnd" d="M330,600 H300 V612 M288,612 H312 M292,618 H308 M296,624 H304"/>
+        <!-- jack and audio -->
+        <rect class="part" x="500" y="520" width="22" height="44" rx="2"/>
+        <text class="t-s" x="511" y="510" text-anchor="middle">3.5 mm jack</text>
+        <rect class="dash" x="655" y="440" width="120" height="150" rx="6"/>
+        <path class="w waud" d="M522,532 H580 V470 H830"/>
+        <path class="w waud" d="M522,542 H600 V520 H830"/>
+        <path class="w wgnd" d="M522,552 H620 V570 H830"/>
+        <text class="t-s" x="822" y="463" text-anchor="end">tip</text>
+        <text class="t-s" x="822" y="513" text-anchor="end">ring</text>
+        <text class="t-s" x="822" y="563" text-anchor="end">sleeve</text>
+        <text class="t-s" x="715" y="610" text-anchor="middle">optional isolator</text>
+        <text class="t-s" x="715" y="626" text-anchor="middle">3.5 mm, plugs in line</text>
+      </svg>
+    </div>
+    <figcaption>Figure 3. Signals. Light blue is the 3.3 V side of the bus, dark blue the 5 V side. Pin positions are not the physical order on your boards: follow the printed labels.</figcaption>
+  </figure>
+  <ul>
+    <li><b>R1–R3, 100 Ω, at the shifter end.</b> The visualapproach build (on an HU-650) and the other 5 V Melbus designs all use them. They limit current if both sides ever drive a line, and damp ringing on the cable.</li>
+    <li><b>DATA and BUSY are open-drain only.</b> The firmware pulls them low or lets go, never drives them high. One public ESP32 build (Va1tel) wires the bus straight to the chip and drives it push-pull, which puts 5 V on a 3.3 V pin. Don't copy it.</li>
+    <li><b>RUN sense.</b> R4/R5 divide by 6.6: 12 V gives 1.82 V and 14.4 V gives 2.18 V on D34 (ADC1, which keeps working while Bluetooth is on). The firmware uses it to know the HU is on and to re-run the bus init. 47 kΩ works for R4 if you have no 56 kΩ.</li>
+    <li><b>Audio through the DAC's own 3.5 mm jack.</b> Use a shielded 3.5 mm plug-to-wire cable: tip → pin 6, ring → pin 7, sleeve → pin 2. If you hear alternator whine, put a 3.5 mm ground-loop isolator in line. That fixed it for Phathack, Perpetuum96 and visualapproach, and here it needs no rewiring.</li>
+    <li><b>Shifter channel 4 stays free</b>: a spare if another channel turns out to be dead.</li>
+  </ul>
+</section>
+
+<section id="din">
+  <h2><span class="n">04</span>The DIN plug</h2>
+  <figure>
+    <div class="fig mid">
+      <svg viewBox="0 0 680 330" role="img" aria-label="DIN 8-pin 270 degree plug. Solder side, same as the HU socket face, key at bottom: 2 top, 4 upper left, 5 upper right, 1 left, 3 right, 6 lower left, 7 lower right, 8 centre. Pin side is the mirror image.">
+        <!-- solder side -->
+        <circle class="shell" cx="165" cy="160" r="100"/>
+        <rect class="ink" x="155" y="256" width="20" height="16" rx="2"/>
+        <circle class="pin" cx="165" cy="98" r="12" fill="var(--wgnd)"/><text class="pin-n" x="165" y="102.5" text-anchor="middle">2</text>
+        <circle class="pin" cx="208.8" cy="116.2" r="12" fill="var(--wmb5)"/><text class="pin-n" x="208.8" y="120.7" text-anchor="middle">5</text>
+        <circle class="pin" cx="227" cy="160" r="12" fill="var(--wrun)"/><text class="pin-n" x="227" y="164.5" text-anchor="middle">3</text>
+        <circle class="pin" cx="208.8" cy="203.8" r="12" fill="var(--waud)"/><text class="pin-n" x="208.8" y="208.3" text-anchor="middle">7</text>
+        <circle class="pin" cx="121.2" cy="203.8" r="12" fill="var(--waud)"/><text class="pin-n" x="121.2" y="208.3" text-anchor="middle">6</text>
+        <circle class="pin" cx="103" cy="160" r="12" fill="var(--wmb5)"/><text class="pin-n" x="103" y="164.5" text-anchor="middle">1</text>
+        <circle class="pin" cx="121.2" cy="116.2" r="12" fill="var(--wmb5)"/><text class="pin-n" x="121.2" y="120.7" text-anchor="middle">4</text>
+        <circle class="pin" cx="165" cy="160" r="12" fill="var(--surface)"/><text class="pin-n dk" x="165" y="164.5" text-anchor="middle">8</text>
+        <text class="t-m" x="165" y="42" text-anchor="middle">2 A-GND</text>
+        <text class="t-m" x="248" y="78">5 BUSY</text>
+        <text class="t-m" x="279" y="164">3 RUN</text>
+        <text class="t-m" x="248" y="252">7 R</text>
+        <text class="t-m" x="82" y="252" text-anchor="end">6 L</text>
+        <text class="t-m" x="51" y="164" text-anchor="end">1 CLK</text>
+        <text class="t-m" x="82" y="78" text-anchor="end">4 DATA</text>
+        <text class="t-b" x="165" y="300" text-anchor="middle">Solder side of your plug</text>
+        <text class="t-s" x="165" y="318" text-anchor="middle">= looking into the HU socket · key down</text>
+        <!-- pin side (mirror) -->
+        <circle class="shell" cx="495" cy="160" r="100"/>
+        <rect class="ink" x="485" y="256" width="20" height="16" rx="2"/>
+        <circle class="pin" cx="495" cy="98" r="12" fill="var(--wgnd)"/><text class="pin-n" x="495" y="102.5" text-anchor="middle">2</text>
+        <circle class="pin" cx="451.2" cy="116.2" r="12" fill="var(--wmb5)"/><text class="pin-n" x="451.2" y="120.7" text-anchor="middle">5</text>
+        <circle class="pin" cx="433" cy="160" r="12" fill="var(--wrun)"/><text class="pin-n" x="433" y="164.5" text-anchor="middle">3</text>
+        <circle class="pin" cx="451.2" cy="203.8" r="12" fill="var(--waud)"/><text class="pin-n" x="451.2" y="208.3" text-anchor="middle">7</text>
+        <circle class="pin" cx="538.8" cy="203.8" r="12" fill="var(--waud)"/><text class="pin-n" x="538.8" y="208.3" text-anchor="middle">6</text>
+        <circle class="pin" cx="557" cy="160" r="12" fill="var(--wmb5)"/><text class="pin-n" x="557" y="164.5" text-anchor="middle">1</text>
+        <circle class="pin" cx="538.8" cy="116.2" r="12" fill="var(--wmb5)"/><text class="pin-n" x="538.8" y="120.7" text-anchor="middle">4</text>
+        <circle class="pin" cx="495" cy="160" r="12" fill="var(--surface)"/><text class="pin-n dk" x="495" y="164.5" text-anchor="middle">8</text>
+        <text class="t-m" x="495" y="42" text-anchor="middle">2 A-GND</text>
+        <text class="t-m" x="412" y="78" text-anchor="end">5 BUSY</text>
+        <text class="t-m" x="381" y="164" text-anchor="end">3 RUN</text>
+        <text class="t-m" x="412" y="252" text-anchor="end">7 R</text>
+        <text class="t-m" x="578" y="252">6 L</text>
+        <text class="t-m" x="609" y="164">1 CLK</text>
+        <text class="t-m" x="578" y="78">4 DATA</text>
+        <text class="t-b" x="495" y="300" text-anchor="middle">Pin side of your plug</text>
+        <text class="t-s" x="495" y="318" text-anchor="middle">mirror image · key down</text>
+      </svg>
+    </div>
+    <figcaption>Figure 4. DIN-8, 270°. Three sources agree on the numbers: the Phathack wiki drawing ("looking at connectors from outside"), the visualapproach schematic and Johnny Persson's 2009 schematic. If your plug has numbers moulded into the insert, those win over this drawing.</figcaption>
+  </figure>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Pin</th><th>Signal</th><th>Direction</th><th>Expected level</th><th>Goes to</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">1</td><td>CLOCK</td><td>HU → kit</td><td>5 V idle, bursts while talking</td><td>R1 → shifter HV1</td></tr>
+        <tr><td class="mono">2</td><td>Audio return</td><td>—</td><td>≈ 0 V to shell</td><td>DAC jack sleeve</td></tr>
+        <tr><td class="mono">3</td><td>RUN, +12 V from the HU</td><td>HU → kit</td><td>12–14 V when on</td><td>R4 divider → D34</td></tr>
+        <tr><td class="mono">4</td><td>DATA</td><td>both ways</td><td>5 V idle</td><td>R2 → shifter HV2</td></tr>
+        <tr><td class="mono">5</td><td>BUSY</td><td>both ways</td><td>5 V idle</td><td>R3 → shifter HV3</td></tr>
+        <tr><td class="mono">6</td><td>Audio left</td><td>kit → HU</td><td>line level</td><td>DAC jack tip</td></tr>
+        <tr><td class="mono">7</td><td>Audio right</td><td>kit → HU</td><td>line level</td><td>DAC jack ring</td></tr>
+        <tr><td class="mono">8</td><td>not used by any project</td><td>—</td><td>—</td><td>no wire</td></tr>
+        <tr><td class="mono">shell</td><td>chassis ground</td><td>—</td><td>0 V</td><td>kit GND, through the cable shield</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="wires">
+  <h2><span class="n">05</span>Wire list</h2>
+  <p>Tick each wire as you solder it. The ticks stay in this browser only.</p>
+  <div class="tbl">
+    <table id="wiretable">
+      <thead><tr><th>Done</th><th>#</th><th>From</th><th>To</th><th>Signal</th><th>Wire</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="6">Power</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W1" aria-label="W1 done"></td><td class="mono">W1</td><td>Ignition-switched +12 V</td><td>F1 fuse holder, in</td><td>+12 V</td><td><span class="sw" style="background:var(--w12)"></span>red 0.5 mm²</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W2" aria-label="W2 done"></td><td class="mono">W2</td><td>F1 out</td><td>D1 anode</td><td>+12 V</td><td><span class="sw" style="background:var(--w12)"></span>red 0.5 mm²</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W3" aria-label="W3 done"></td><td class="mono">W3</td><td>D1 cathode (band side)</td><td>U1 IN+</td><td>+12 V</td><td><span class="sw" style="background:var(--w12)"></span>red 0.5 mm²</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W4" aria-label="W4 done"></td><td class="mono">W4</td><td>Chassis ground near the HU</td><td>U1 IN−</td><td>GND</td><td><span class="sw" style="background:var(--wgnd)"></span>black 0.5 mm²</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-C1" aria-label="C1 done"></td><td class="mono">C1</td><td>470 µF + leg → U1 OUT+</td><td>− leg → U1 OUT−</td><td>bulk cap</td><td>soldered on the module output</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W5" aria-label="W5 done"></td><td class="mono">W5</td><td>U1 OUT+</td><td>ESP32 VIN (or 5V)</td><td>+5 V</td><td><span class="sw" style="background:var(--w5)"></span>orange</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W6" aria-label="W6 done"></td><td class="mono">W6</td><td>U1 OUT+</td><td>Shifter HV</td><td>+5 V</td><td><span class="sw" style="background:var(--w5)"></span>orange</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W7" aria-label="W7 done"></td><td class="mono">W7</td><td>U1 OUT+</td><td>DAC VIN</td><td>+5 V</td><td><span class="sw" style="background:var(--w5)"></span>orange</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W8" aria-label="W8 done"></td><td class="mono">W8</td><td>U1 OUT−</td><td>ESP32 GND</td><td>GND</td><td><span class="sw" style="background:var(--wgnd)"></span>black</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W9" aria-label="W9 done"></td><td class="mono">W9</td><td>U1 OUT−</td><td>Shifter GND</td><td>GND</td><td><span class="sw" style="background:var(--wgnd)"></span>black</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W10" aria-label="W10 done"></td><td class="mono">W10</td><td>U1 OUT−</td><td>DAC GND</td><td>GND</td><td><span class="sw" style="background:var(--wgnd)"></span>black</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W11" aria-label="W11 done"></td><td class="mono">W11</td><td>U1 OUT−</td><td>Melbus cable shield → DIN shell</td><td>GND</td><td><span class="sw" style="background:var(--wgnd)"></span>cable shield</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W12" aria-label="W12 done"></td><td class="mono">W12</td><td>ESP32 3V3</td><td>Shifter LV</td><td>+3.3 V</td><td><span class="sw" style="background:var(--w33)"></span>yellow</td></tr>
+        <tr class="grp"><td colspan="6">Melbus bus</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W13" aria-label="W13 done"></td><td class="mono">W13</td><td>ESP32 D18</td><td>Shifter LV1</td><td>CLOCK</td><td><span class="sw" style="background:var(--wmb3)"></span>light blue</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W14" aria-label="W14 done"></td><td class="mono">W14</td><td>ESP32 D19</td><td>Shifter LV2</td><td>DATA</td><td><span class="sw" style="background:var(--wmb3)"></span>light blue</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W15" aria-label="W15 done"></td><td class="mono">W15</td><td>ESP32 D21</td><td>Shifter LV3</td><td>BUSY</td><td><span class="sw" style="background:var(--wmb3)"></span>light blue</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W16" aria-label="W16 done"></td><td class="mono">W16</td><td>Shifter HV1 → R1 100 Ω</td><td>DIN pin 1</td><td>CLOCK</td><td><span class="sw" style="background:var(--wmb5)"></span>blue, in the Melbus cable</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W17" aria-label="W17 done"></td><td class="mono">W17</td><td>Shifter HV2 → R2 100 Ω</td><td>DIN pin 4</td><td>DATA</td><td><span class="sw" style="background:var(--wmb5)"></span>blue, in the Melbus cable</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W18" aria-label="W18 done"></td><td class="mono">W18</td><td>Shifter HV3 → R3 100 Ω</td><td>DIN pin 5</td><td>BUSY</td><td><span class="sw" style="background:var(--wmb5)"></span>blue, in the Melbus cable</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W19" aria-label="W19 done"></td><td class="mono">W19</td><td>DIN pin 3 → R4 56 kΩ</td><td>ESP32 D34, with R5 10 kΩ and C2 100 nF from D34 to GND at the ESP32 end</td><td>RUN sense</td><td><span class="sw" style="background:var(--wrun)"></span>pink, in the Melbus cable</td></tr>
+        <tr class="grp"><td colspan="6">I2S to the DAC</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W20" aria-label="W20 done"></td><td class="mono">W20</td><td>ESP32 D26</td><td>DAC BCK</td><td>bit clock</td><td><span class="sw" style="background:var(--wi2s)"></span>green, short</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W21" aria-label="W21 done"></td><td class="mono">W21</td><td>ESP32 D25</td><td>DAC LCK</td><td>word select</td><td><span class="sw" style="background:var(--wi2s)"></span>green, short</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W22" aria-label="W22 done"></td><td class="mono">W22</td><td>ESP32 D22</td><td>DAC DIN</td><td>data</td><td><span class="sw" style="background:var(--wi2s)"></span>green, short</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W23" aria-label="W23 done"></td><td class="mono">W23</td><td>DAC SCK</td><td>DAC GND, or bridge the SCK pad</td><td>internal clock</td><td><span class="sw" style="background:var(--wgnd)"></span>black, short</td></tr>
+        <tr class="grp"><td colspan="6">Audio</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W24" aria-label="W24 done"></td><td class="mono">W24</td><td>3.5 mm plug tip, in the DAC jack</td><td>DIN pin 6</td><td>audio L</td><td><span class="sw" style="background:var(--waud)"></span>shielded audio cable</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W25" aria-label="W25 done"></td><td class="mono">W25</td><td>3.5 mm plug ring</td><td>DIN pin 7</td><td>audio R</td><td><span class="sw" style="background:var(--waud)"></span>shielded audio cable</td></tr>
+        <tr><td><input class="chk" type="checkbox" id="c-W26" aria-label="W26 done"></td><td class="mono">W26</td><td>3.5 mm plug sleeve</td><td>DIN pin 2</td><td>audio return</td><td><span class="sw" style="background:var(--wgnd)"></span>audio cable shield</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">DIN pin 8 gets nothing. Keep the I2S wires short (under 15 cm) and away from the 12 V input. Wire gauges: 0.5 mm² for 12 V and the main ground, 0.14–0.25 mm² for everything else.</p>
+</section>
+
+<section id="modules">
+  <h2><span class="n">06</span>Prepare the modules</h2>
+  <figure>
+    <div class="fig mid">
+      <svg viewBox="0 0 560 230" role="img" aria-label="PCM5102A module back side: jumper 1 to L, jumper 2 to L, jumper 3 to H, jumper 4 to L">
+        <rect class="pcb" x="10" y="10" width="540" height="210" rx="8"/>
+        <text class="t-b" x="280" y="36" text-anchor="middle">Back of the PCM5102A module</text>
+        <!-- J1 -> L -->
+        <rect class="pad" x="76" y="54" width="28" height="20" rx="2"/><rect class="pad" x="76" y="90" width="28" height="20" rx="2"/><rect class="pad" x="76" y="126" width="28" height="20" rx="2"/>
+        <rect class="bridge" x="80" y="98" width="20" height="40" rx="3"/>
+        <text class="t-m" x="114" y="69">H</text><text class="t-m" x="114" y="141">L</text>
+        <text class="t-m" x="90" y="174" text-anchor="middle" font-weight="600">H1L</text>
+        <text class="t-s" x="90" y="194" text-anchor="middle">FLT → L</text>
+        <!-- J2 -> L -->
+        <rect class="pad" x="196" y="54" width="28" height="20" rx="2"/><rect class="pad" x="196" y="90" width="28" height="20" rx="2"/><rect class="pad" x="196" y="126" width="28" height="20" rx="2"/>
+        <rect class="bridge" x="200" y="98" width="20" height="40" rx="3"/>
+        <text class="t-m" x="234" y="69">H</text><text class="t-m" x="234" y="141">L</text>
+        <text class="t-m" x="210" y="174" text-anchor="middle" font-weight="600">H2L</text>
+        <text class="t-s" x="210" y="194" text-anchor="middle">DEMP → L</text>
+        <!-- J3 -> H -->
+        <rect class="pad" x="316" y="54" width="28" height="20" rx="2"/><rect class="pad" x="316" y="90" width="28" height="20" rx="2"/><rect class="pad" x="316" y="126" width="28" height="20" rx="2"/>
+        <rect class="bridge" x="320" y="62" width="20" height="40" rx="3"/>
+        <text class="t-m" x="354" y="69">H</text><text class="t-m" x="354" y="141">L</text>
+        <text class="t-m" x="330" y="174" text-anchor="middle" font-weight="600">H3L</text>
+        <text class="t-acc" x="330" y="194" text-anchor="middle" font-size="12">XSMT → H</text>
+        <!-- J4 -> L -->
+        <rect class="pad" x="436" y="54" width="28" height="20" rx="2"/><rect class="pad" x="436" y="90" width="28" height="20" rx="2"/><rect class="pad" x="436" y="126" width="28" height="20" rx="2"/>
+        <rect class="bridge" x="440" y="98" width="20" height="40" rx="3"/>
+        <text class="t-m" x="474" y="69">H</text><text class="t-m" x="474" y="141">L</text>
+        <text class="t-m" x="450" y="174" text-anchor="middle" font-weight="600">H4L</text>
+        <text class="t-s" x="450" y="194" text-anchor="middle">FMT → L</text>
+      </svg>
+    </div>
+    <figcaption>Figure 5. Each jumper is three pads: bridge the middle pad to L or to H. Jumper 3 (soft mute) must go to H or the DAC stays silent. The pad layout on your board may differ; the labels H1L–H4L are what count.</figcaption>
+  </figure>
+  <div class="cols">
+    <div>
+      <h3>PCM5102A (purple, 6 pins + jack)</h3>
+      <ul>
+        <li>Jumpers 1 L · 2 L · 3 H · 4 L (mt32-pi wiki). Some boards ship with no jumper soldered at all, which gives silence.</li>
+        <li>SCK to ground: many boards have a small pad next to the SCK pin for this; otherwise wire SCK to GND. The chip then makes its own clock from BCK.</li>
+        <li>VIN from the 5 V star point (W7).</li>
+        <li><b>Meter check, powered</b> (DC, black probe on GND): VIN ≈ 5 V; the H pad of H3L ≈ 3.3 V (the chip's supply); BCK and LCK ≈ 1.6 V each, because the firmware sends I2S from boot, silence included. BCK/LCK near 0 V or 0.6 V = no clock arrives. Measure at the ESP32 pins D26 and D25 first: on the first build those two wires were in the wrong place, and the DAC was replaced for nothing. Then the 1 kHz test tone from the web page: 0.3–0.5 V AC between DIN pins 6 and 2, and 7 and 2.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>5 V buck converter</h3>
+      <ul>
+        <li>Check that the input is rated well above 16 V (the car's rail sits at 14.4 V while charging) and that it delivers at least 1 A.</li>
+        <li>If it is adjustable, set 5.05 V with no load before anything else is connected.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>BSS138 shifter</h3>
+      <ul>
+        <li>LV = 3.3 V from the ESP32, HV = 5 V from the buck. The module has its own pull-ups on both sides.</li>
+        <li>Check with the meter that the two GND pins are connected to each other; if so, one ground wire is enough.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>ESP32 dev board</h3>
+      <ul>
+        <li>Pin names on this page are the ones printed on the ESP32 DevKit V1: <b>D</b> + the GPIO number (D18 = GPIO18), <b>TX/RX</b> for the serial ports (the kit uses none), <b>VIN</b> for the 5 V input. Other boards print IO18 or G18.</li>
+        <li><b>Tested board: ESP32 DevKit V1</b> (DOIT, 30 pins, ESP32-WROOM-32, 4 MB). It must be the original ESP32: the S3, C3 and C6 have no Bluetooth Classic. Every pin of the kit is on its headers: <b>D18</b> CLOCK, <b>D19</b> DATA, <b>D21</b> BUSY, <b>D34</b> RUN sense, <b>D26</b> BCK, <b>D25</b> WS, <b>D22</b> DOUT, <b>VIN</b> 5 V in, <b>3V3</b> to the shifter's LV, <b>GND</b>. The blue LED is D2. Its USB chip is a CP2102 or a CH340: if flashing stays on “Connecting…”, hold <b>BOOT</b> until the write starts.</li>
+        <li>On the bench, flash over USB with the 12 V input disconnected.</li>
+        <li>Pins chosen to avoid boot straps (0, 2, 5, 12, 15), pins that toggle at boot (1, 3, 5, 14, 15) and the PSRAM pins of WROVER modules (16, 17).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="parts">
+  <h2><span class="n">07</span>Parts</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Need</th><th>Qty</th><th>Part</th><th>Why</th></tr></thead>
+      <tbody>
+        <tr><td><span class="pill must">must</span></td><td class="mono">1</td><td>8-pin DIN male plug, 270° (full size)</td><td>A mini-DIN does not fit the HU-650 socket.</td></tr>
+        <tr><td><span class="pill must">must</span></td><td class="mono">1</td><td>ESP32 DevKit V1 (ESP32-WROOM-32, 4 MB)</td><td>Bluetooth and Melbus. Original ESP32 only (Bluetooth Classic).</td></tr>
+        <tr><td><span class="pill must">must</span></td><td class="mono">1</td><td>PCM5102A module with a 3.5 mm jack</td><td>I2S DAC, line output.</td></tr>
+        <tr><td><span class="pill must">must</span></td><td class="mono">1</td><td>BSS138 level shifter, 4 channels</td><td>3.3 V to 5 V for the bus.</td></tr>
+        <tr><td><span class="pill must">must</span></td><td class="mono">1</td><td>12 V to 5 V buck converter, 1 A or more</td><td>U1. Fixed output preferred.</td></tr>
+        <tr><td><span class="pill must">must</span></td><td class="mono">1</td><td>Inline blade fuse holder + 1 A fuse</td><td>F1, as close to the 12 V tap as possible.</td></tr>
+        <tr><td><span class="pill must">must</span></td><td class="mono">1</td><td>Fuse tap for an ignition-switched fuse in your fuse box</td><td>Clean switched +12 V without cutting factory wires.</td></tr>
+        <tr><td><span class="pill must">must</span></td><td class="mono">1</td><td>SS34 or 1N5819 Schottky diode</td><td>D1, reverse-polarity protection. A 1N4004 also works.</td></tr>
+        <tr><td><span class="pill must">must</span></td><td class="mono">3</td><td>100 Ω resistor, ¼ W</td><td>R1–R3 on CLOCK, DATA, BUSY.</td></tr>
+        <tr><td><span class="pill must">must</span></td><td class="mono">1 + 1</td><td>56 kΩ and 10 kΩ resistors</td><td>R4, R5: RUN divider.</td></tr>
+        <tr><td><span class="pill must">must</span></td><td class="mono">1</td><td>100 nF ceramic capacitor</td><td>C2, filter on D34.</td></tr>
+        <tr><td><span class="pill must">must</span></td><td class="mono">1</td><td>470 µF 16 V electrolytic capacitor</td><td>C1, absorbs the ESP32's Bluetooth current pulses.</td></tr>
+        <tr><td><span class="pill must">must</span></td><td class="mono">1</td><td>3.5 mm stereo plug to bare wires, shielded</td><td>Audio from the DAC jack to DIN pins 6, 7, 2.</td></tr>
+        <tr><td><span class="pill must">must</span></td><td class="mono">≈ 0.5 m</td><td>Shielded multicore cable, at least 4 cores</td><td>Melbus cable: CLOCK, DATA, BUSY, RUN, shield to the DIN shell.</td></tr>
+        <tr><td><span class="pill opt">optional</span></td><td class="mono">1</td><td>3.5 mm ground-loop isolator</td><td>Only if you hear alternator whine.</td></tr>
+        <tr><td><span class="pill opt">optional</span></td><td class="mono">1</td><td>SMBJ18A or P6KE18A TVS diode</td><td>Across the 12 V input after F1 (band to +12 V). Worth it if the buck's input rating is close to 20 V.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="bringup">
+  <h2><span class="n">08</span>Bring-up, in this order</h2>
+  <ol>
+    <li><b>Plug and cable only, in the car.</b> Black probe on the DIN shell. With the HU on, at the free end of the cable: pin 3 ≈ 12–14 V, pins 1, 4 and 5 ≈ 5 V, pin 2 ≈ 0 V. Repeat with the HU off, then with the key out. If pins 1, 4 and 5 don't read about 5 V, stop: the plug is wired with the wrong numbering.</li>
+    <li><b>Bench, power chain only</b> (F1, D1, U1, C1) on a 12 V supply limited to 100 mA. Set or check 5.05 V. Note the idle current.</li>
+    <li><b>Add the ESP32</b>, USB unplugged. The 3V3 pin reads ≈ 3.3 V.</li>
+    <li><b>Add the shifter.</b> LV ≈ 3.3 V and HV ≈ 5 V. With nothing driving them, LV1–LV3 sit at ≈ 3.3 V and HV1–HV3 at ≈ 5 V (the module's pull-ups).</li>
+    <li><b>Add the DAC</b>, jumpers checked against figure 5.</li>
+    <li><b>Flash the firmware over USB</b> (<code>tools/flash.sh</code>), 12 V input disconnected. On the console (115200 baud), <code>tone on</code> gives a 1 kHz tone on headphones in the DAC jack.</li>
+    <li><b>Car, listen only.</b> <code>sniff on</code> before the first connection: the kit logs the bus and never drives it. <code>log on</code> prints every message. This proves CLOCK, DATA and BUSY reach the ESP32.</li>
+    <li><b>Car, answering.</b> <code>sniff off</code>, then <code>reinit</code>. The HU offers a SAT source and a CD changer. If something is wrong, read the bus journal on the web page.</li>
+  </ol>
+  <h3>Measurement log</h3>
+  <p>Fill in as you go. The values stay in this browser. Readings from other head units are welcome in an issue.</p>
+  <div class="tbl">
+    <table id="measlog">
+      <thead><tr><th>Measurement</th><th>Expected</th><th>Measured</th></tr></thead>
+      <tbody>
+        <tr><td>Pin 3 (RUN) to shell, HU on</td><td>12–14 V</td><td><input class="meas" id="m-run-on" aria-label="Pin 3 HU on"></td></tr>
+        <tr><td>Pin 3, HU off, key in</td><td>unknown: sources disagree</td><td><input class="meas" id="m-run-off" aria-label="Pin 3 HU off"></td></tr>
+        <tr><td>Pin 3, key out</td><td>0 V</td><td><input class="meas" id="m-run-key" aria-label="Pin 3 key out"></td></tr>
+        <tr><td>Pins 1 / 4 / 5 to shell, HU on</td><td>≈ 5 V each</td><td><input class="meas" id="m-145-on" aria-label="Pins 1 4 5 HU on"></td></tr>
+        <tr><td>Pins 1 / 4 / 5, key out</td><td>≈ 5 V (reported always on)</td><td><input class="meas" id="m-145-off" aria-label="Pins 1 4 5 key out"></td></tr>
+        <tr><td>Pin 2 to shell</td><td>≈ 0 V</td><td><input class="meas" id="m-p2" aria-label="Pin 2 to shell"></td></tr>
+        <tr><td>U1 output</td><td>5.05 V</td><td><input class="meas" id="m-5v" aria-label="U1 output voltage"></td></tr>
+        <tr><td>ESP32 3V3 pin</td><td>3.3 V</td><td><input class="meas" id="m-3v3" aria-label="ESP32 3V3"></td></tr>
+        <tr><td>12 V input current, all modules, idle</td><td>to be measured</td><td><input class="meas" id="m-i12" aria-label="Input current"></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="firmware">
+  <h2><span class="n">09</span>Firmware contract</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Signal</th><th>DevKit V1 pin · GPIO</th><th>Mode</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>MELBUS_CLK</td><td class="mono">D18 · GPIO18</td><td>open-drain I/O</td><td>read on every message; driven by the kit only in SAT master mode, to clock the display text out (the shifter is bidirectional). Data sampled on the rising edge, MSB first</td></tr>
+        <tr><td>MELBUS_DATA</td><td class="mono">D19 · GPIO19</td><td>open-drain I/O</td><td>change while CLK is low; release between bytes</td></tr>
+        <tr><td>MELBUS_BUSY</td><td class="mono">D21 · GPIO21</td><td>open-drain I/O</td><td>held low ≈ 1 s to force the HU to re-run init</td></tr>
+        <tr><td>RUN_SENSE</td><td class="mono">D34 · GPIO34</td><td>ADC1 channel 6</td><td>ratio 10 / 66: 12 V reads 1.82 V</td></tr>
+        <tr><td>I2S_BCK</td><td class="mono">D26 · GPIO26</td><td>I2S0 TX</td><td>Philips format, 16 bit, 44.1 kHz</td></tr>
+        <tr><td>I2S_WS</td><td class="mono">D25 · GPIO25</td><td>I2S0 TX</td><td>to DAC LCK</td></tr>
+        <tr><td>I2S_DOUT</td><td class="mono">D22 · GPIO22</td><td>I2S0 TX</td><td>to DAC DIN</td></tr>
+        <tr><td>STATUS_LED</td><td class="mono">D2 · GPIO2</td><td>output</td><td>on-board LED</td></tr>
+        <tr><td>spare</td><td class="mono">D13, D23, D27, D32, D33</td><td>—</td><td>plus shifter channel 4</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Where it comes from</h3>
+      <ul>
+        <li><b>Bluetooth in Rust:</b> esp-idf-svc has an A2DP sink that hands over decoded PCM and an AVRCP controller (title, artist, play, pause, next, previous). Both are stable since 0.52. ivmarkov's fiat-a2dp, a car project by the esp-idf-svc author, shows the whole path to I2S.</li>
+        <li><b>Melbus:</b> the protocol, init bytes, CD-changer and SAT command tables, and the SAT text frame (<code>FC C6 73 01</code> + row + 36 characters) come from Thomas Landahl's visualapproach code, written and tested on an HU-650.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>How one ESP32 does both</h3>
+      <ul>
+        <li>The one public single-ESP32 build (Va1tel) lost the bus as soon as music played. Its author later got it working by pinning Bluetooth to core 0 and Melbus to core 1, but never published that fix.</li>
+        <li>Here: Bluetooth and I2S on core 0; on core 1, a Melbus engine that polls the clock with interrupts masked during each message. No esp-idf-hal pin interrupts: they switch themselves off after every edge. No flash writes while the bus is busy.</li>
+      </ul>
+    </div>
+  </div>
+  <h3>Open questions</h3>
+  <ul>
+    <li><b>Pull-up value on the HU side</b>: not published anywhere.</li>
+    <li><b>Audio level the HU expects</b>: not published. The PCM5102A gives up to 2.1 V RMS. The firmware starts at −6 dB of digital gain, adjustable from the page.</li>
+    <li><b>Does RUN follow the HU's power button or the ignition?</b> Sources disagree. The tested HU gave 9.9 V with the HU on.</li>
+    <li><b>SAT source on your head unit.</b> The tested European HU-650 has it. Without it, only the CD-changer mode is left, which shows no text.</li>
+  </ul>
+</section>
+
+<section id="fw02">
+  <h2><span class="n">10</span>Using it: volume bar, WiFi page, updates</h2>
+  <div class="note">
+    <p><b>New board: one USB flash first.</b> <code>tools/flash.sh</code> writes the <code>*_usb.bin</code> image: the bootloader with rollback and the partition table with two firmware slots. After that, every update goes over WiFi. This flash also clears the pairing and the settings.</p>
+  </div>
+  <div class="cols">
+    <div>
+      <h3>Volume bar</h3>
+      <ul>
+        <li>The phone's volume buttons set the kit's digital volume (AVRCP absolute volume). The display shows a bar like <code>###-- 57</code> for 3 s, then the title again. SAT mode only: in CD-changer mode the HU shows disc and track numbers.</li>
+        <li>The HU's own knob and the steering-wheel volume act on the HU's amplifier: the kit never sees them, so they have no bar.</li>
+        <li>With a phone that has no absolute volume, the kit stays at full scale and the phone scales the sound itself. <code>gain</code> stays the overall trim.</li>
+      </ul>
+      <h3>WiFi and web page</h3>
+      <ul>
+        <li><b>On:</b> preset 1 pressed three times within 4 s (radio on SAT), or <code>wifi on</code> on the USB console. The display scrolls <code>WiFi &lt;password&gt; 192.168.4.1</code>.</li>
+        <li>Network: same name as the Bluetooth (<b>Volvo BT</b> by default), WPA2. The password is 10 characters, drawn at random by each board the first time WiFi starts; change it on the page or with <code>wifi pass</code>. Page: <b>http://192.168.4.1</b>: status, volume, gain, name, display text, emulation, re-init, unpair, reboot, update.</li>
+        <li><b>Off:</b> preset 1 three times again, the page's button, or by itself after 10 minutes without a page request (never during an update).</li>
+        <li><b>While WiFi is on, Bluetooth music pauses</b>: the phone is disconnected and no phone can connect. The ESP32 (no PSRAM) does not have the RAM for both: on the bench, 0.2.1 with WiFi on and a phone streaming ran out of memory and rebooted 7 s after the music started. The phone reconnects by itself when WiFi goes off. To have both at once, the kit would need an ESP32 with PSRAM (WROVER module).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Update without USB</h3>
+      <ol>
+        <li><code>tools/build.sh</code> gives two files in <code>dist/</code>: <code>*_usb.bin</code> (USB) and <code>*_ota.bin</code> (WiFi).</li>
+        <li>WiFi on, open the page, choose the <code>*_ota.bin</code>, <b>Install</b>. The display counts <code>Upd 10%</code> and up.</li>
+        <li>The kit restarts and turns WiFi back on by itself. Rejoin the network if the phone does not, and <b>stay on the page until it says “confirmed”</b> (about 30 s).</li>
+        <li>A new firmware keeps itself only after it has run 30 s <i>and</i> served the page. A firmware that crashes, cannot start WiFi or is never confirmed is dropped: the kit goes back to the previous one by itself, at the latest at the next ignition. The page says so.</li>
+        <li>Refused before anything is written: the USB image, an image of another project, a truncated or corrupted file.</li>
+      </ol>
+      <p>From a computer joined to the kit's WiFi:</p>
+      <p><code>curl --data-binary @dist/hu650-bt_v…_ota.bin http://192.168.4.1/update</code><br>then, once the kit is back (about 20 s), <code>curl http://192.168.4.1/api/status</code> once, so that it confirms itself.</p>
+      <h3>Debugging without USB</h3>
+      <ul>
+        <li><b>BOOT held 3 s</b> on the DevKit toggles WiFi (no SAT source needed). Blue LED on D2 = WiFi on.</li>
+        <li>On the page, <b>Remote access</b>: the kit also joins a network you enter there (home WiFi, phone hotspot). A computer on that network reaches the page and its API at the kit's address there: status, bus journal, commands, updates.</li>
+        <li><b>Bus journal</b> on the page: the first exchanges with the radio since boot, then the latest ones. On the first build it showed that DATA never went low: a dead shifter channel.</li>
+        <li><b>WiFi at every start</b>: only for a debugging session, Bluetooth music stays paused while it is on.</li>
+      </ul>
+      <h3>Console commands</h3>
+      <ul>
+        <li><code>help</code> lists them all; the README has the table. The web page sends the same command lines.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <h2><span class="n">11</span>Sources</h2>
+  <ul>
+    <li><a href="https://github.com/visualapproach/Volvo-melbus">visualapproach/Volvo-melbus</a> (Thomas Landahl, HU-650): code, <a href="https://github.com/visualapproach/Volvo-melbus/blob/master/schematics/bat_mon.png">schematic</a>, issues <a href="https://github.com/visualapproach/Volvo-melbus/issues/10">#10</a>, <a href="https://github.com/visualapproach/Volvo-melbus/issues/12">#12</a>, <a href="https://github.com/visualapproach/Volvo-melbus/issues/24">#24</a></li>
+    <li><a href="https://wiki.phathack.com/VW_Phatbox_to_Volvo_Transplant_(How_To)">Phathack wiki</a>: DIN pin face drawing and the 270° versus offset warning</li>
+    <li><a href="https://gizmosnack.blogspot.com/2015/11/aux-in-volvo-hu-xxxx-radio.html">Karl Hagström, gizmosnack</a>, and his <a href="https://gist.github.com/klalle/1ae1bfec5e2506918a3f89492180565e">timing gist</a></li>
+    <li><a href="https://web.archive.org/web/2019/http://volvo.wot.lv/wiki/doku.php?id=melbus">volvo.wot.lv Melbus wiki</a> (archived): device IDs, init and master mode</li>
+    <li><a href="https://github.com/VincentGijsen/melbus-sniffed-traffic">VincentGijsen/melbus-sniffed-traffic</a>: logic-analyser captures</li>
+    <li><a href="https://github.com/mp-commits/Volvo_MELBUS_bluetooth_adapter">mp-commits</a> (ESP32 + Nano, KiCad files) and <a href="https://github.com/Va1tel/ESP32-Volvo-MELBUS">Va1tel</a> (single ESP32)</li>
+    <li><a href="https://github-wiki-see.page/m/dwhinham/mt32-pi/wiki/GY-PCM5102-DAC-module">mt32-pi wiki</a> and <a href="https://todbot.com/blog/2023/05/16/cheap-stereo-line-out-i2s-dac-for-circuitpython-arduino-synths/">todbot</a>: PCM5102A module jumpers, SCK, supply</li>
+    <li><a href="https://github.com/esp-rs/esp-idf-svc">esp-rs/esp-idf-svc</a> (A2DP sink, AVRCP controller) and <a href="https://github.com/ivmarkov/fiat-a2dp">ivmarkov/fiat-a2dp</a></li>
+    <li><a href="https://assets.nexperia.com/documents/application-note/AN10441.pdf">Nexperia AN10441</a>: BSS138-type shifter, rated up to 400 kbit/s</li>
+  </ul>
+</section>
+
+<footer>
+  <span>HU-650 Bluetooth Kit · wiring v1.0 · December 2026 · PolyForm Noncommercial 1.0.0</span>
+  <span>Do it at your own risk: a wiring mistake can damage the head unit.</span>
+</footer>
+
+</div>
+
+<script>
+(function () {
+  var KEY = "hu650-bt-wiring-v1.0";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { state = {}; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  document.querySelectorAll("#wiretable .chk").forEach(function (cb) {
+    var row = cb.closest("tr");
+    if (state[cb.id]) { cb.checked = true; row.classList.add("done"); }
+    cb.addEventListener("change", function () {
+      state[cb.id] = cb.checked; row.classList.toggle("done", cb.checked); save();
+    });
+  });
+  document.querySelectorAll("#measlog .meas").forEach(function (inp) {
+    if (typeof state[inp.id] === "string") inp.value = state[inp.id];
+    inp.addEventListener("input", function () { state[inp.id] = inp.value; save(); });
+  });
+})();
+</script>
+</body>
+</html>
